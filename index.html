@@ -18,7 +18,10 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="stylesheet" href="css/styles.css?v=20260610m">
+    <!-- Cloudflare Turnstile (anti-bot for the consultation form) -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <link rel="stylesheet" href="css/styles.css?v=20260610n">
 </head>
 <body>
 
@@ -484,6 +487,11 @@
                         <textarea id="message" name="message" rows="5" required
                                   placeholder="Tell us about your project, data or research needs..."></textarea>
                     </div>
+
+                    <!-- Cloudflare Turnstile: invisible bot check. Replace data-sitekey
+                         with your widget's Site Key (see CONSULTATION-FORM-SETUP.md). -->
+                    <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"
+                         data-theme="light" style="margin-bottom:14px;"></div>
 
                     <button type="submit" class="btn btn-primary btn-lg btn-block" id="consultSubmitBtn">
                         <i class="fas fa-paper-plane"></i> Submit Request

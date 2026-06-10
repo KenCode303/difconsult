@@ -4,3 +4,9 @@
 name = "difconsult-consultation"
 main = "consultation-worker.js"
 compatibility_date = "2024-11-01"
+
+# Rate limiting (optional). Create the namespace, then uncomment + paste the id:
+#   npx wrangler kv namespace create RATE_LIMIT
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "PASTE_THE_ID_FROM_THE_COMMAND_ABOVE"

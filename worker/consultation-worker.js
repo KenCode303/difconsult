@@ -12,6 +12,25 @@ const TO_INBOX = "info@difconsult.com";
 const FROM = "DIF Consult <info@difconsult.com>";
 const ALLOWED_ORIGINS = ["https://difconsult.com", "https://www.difconsult.com"];
 
+// Rate limit: max submissions per IP within the window (needs the RATE_LIMIT
+// KV binding; if it's not bound, rate-limiting is simply skipped).
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_SECONDS = 600; // 10 minutes
+
+// Verify a Cloudflare Turnstile token. Returns true if the visitor passed.
+async function verifyTurnstile(secret, token, ip) {
+  if (!token) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  const out = await res.json().catch(() => ({ success: false }));
+  return out.success === true;
+}
+
 function corsHeaders(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
@@ -60,6 +79,34 @@ export default {
     // If it's filled, silently pretend success so bots don't learn anything.
     if (data.company) {
       return new Response(JSON.stringify({ success: true }), { status: 200, headers });
+    }
+
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+
+    // Rate limit per IP (skipped automatically if the KV binding is absent).
+    if (env.RATE_LIMIT) {
+      const key = `rl:${ip}`;
+      const count = parseInt((await env.RATE_LIMIT.get(key)) || "0", 10);
+      if (count >= RATE_LIMIT_MAX) {
+        return new Response(
+          JSON.stringify({ error: "Too many requests. Please try again later." }),
+          { status: 429, headers }
+        );
+      }
+      await env.RATE_LIMIT.put(key, String(count + 1), {
+        expirationTtl: RATE_LIMIT_WINDOW_SECONDS,
+      });
+    }
+
+    // Cloudflare Turnstile (skipped automatically if the secret isn't set yet).
+    if (env.TURNSTILE_SECRET) {
+      const passed = await verifyTurnstile(env.TURNSTILE_SECRET, data.turnstileToken, ip);
+      if (!passed) {
+        return new Response(
+          JSON.stringify({ error: "Verification failed. Please try again." }),
+          { status: 403, headers }
+        );
+      }
     }
 
     const firstName = String(data.firstName || "").trim();

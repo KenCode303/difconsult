@@ -199,6 +199,7 @@ consultationForm.addEventListener('submit', async (e) => {
         subject: formData.get('subject').trim(),
         message: formData.get('message').trim(),
         company: formData.get('company') || '', // spam honeypot (hidden field)
+        turnstileToken: formData.get('cf-turnstile-response') || '', // Cloudflare bot check
         timestamp: new Date().toISOString(),
         type: 'consultation',
     };
@@ -220,6 +221,7 @@ consultationForm.addEventListener('submit', async (e) => {
 
         setStatus('success', '✅ Request submitted! We will reach out within 1–3 working days.');
         consultationForm.reset();
+        if (window.turnstile) window.turnstile.reset();
 
         setTimeout(() => {
             consultSubmitBtn.disabled = false;
@@ -232,6 +234,7 @@ consultationForm.addEventListener('submit', async (e) => {
         setStatus('error', '❌ Something went wrong. Please try again or email info@difconsult.com.');
         consultSubmitBtn.disabled = false;
         consultSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Request';
+        if (window.turnstile) window.turnstile.reset();
     }
 });
 
