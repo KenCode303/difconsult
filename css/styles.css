@@ -142,14 +142,16 @@ img { max-width: 100%; display: block; }
     inset: 0 0 auto 0;
     z-index: 100;
     padding: 0.9rem 0;
-    background: #071B34;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(7, 27, 52, 0.62);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), padding 0.35s var(--ease);
 }
 
 .navbar.scrolled {
-    background: #071B34;
-    box-shadow: 0 6px 24px rgba(12, 26, 48, 0.30);
+    background: rgba(7, 27, 52, 0.80);
+    box-shadow: 0 6px 24px rgba(7, 27, 52, 0.30);
     padding: 0.55rem 0;
 }
 
