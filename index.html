@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIF Consult | Insights. Strategy. Impact.</title>
+    <meta name="description" content="DIF Consult — Data-driven solutions for smarter decisions and growth. Research solutions, financial analysis, data management and predictive analytics in Accra, Ghana.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="apple-touch-icon" href="assets/logo.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand">
+                <img src="assets/logo.svg" alt="DIF Consult logo" class="brand-logo">
+                <span class="brand-name">DIF <em>CONSULT</em></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#why-us" class="nav-link">Why Us</a>
+                <a href="#process" class="nav-link">Our Process</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn btn-primary nav-cta" onclick="openConsultationModal()">
+                    Get a Consultation
+                </button>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="eyebrow reveal">
+                    <i class="fas fa-chart-line"></i> Research &middot; Data &middot; Strategy
+                </span>
+                <h1 class="hero-title reveal">
+                    Insights.<br>
+                    Strategy.<br>
+                    <span class="accent">Impact.</span>
+                </h1>
+                <p class="hero-sub reveal">
+                    Data-driven solutions for smarter decisions and growth.
+                    We turn your data into strategies that create measurable results.
+                </p>
+                <div class="hero-actions reveal">
+                    <button class="btn btn-primary btn-lg" onclick="openConsultationModal()">
+                        Get a Consultation <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a href="#services" class="btn btn-ghost btn-lg">
+                        Explore Services
+                    </a>
+                </div>
+                <div class="hero-tagline reveal">
+                    <span class="tagline-chip">YOUR DATA.</span>
+                    <span class="tagline-chip">OUR EXPERTISE.</span>
+                    <span class="tagline-chip accent-chip">REAL RESULTS.</span>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal" aria-hidden="true">
+                <div class="dash-card">
+                    <div class="dash-head">
+                        <span class="dash-dot"></span>
+                        <span class="dash-dot"></span>
+                        <span class="dash-dot"></span>
+                        <span class="dash-title">Executive Scoreboard</span>
+                    </div>
+                    <div class="dash-body">
+                        <div class="dash-kpis">
+                            <div class="kpi">
+                                <span class="kpi-label">Growth</span>
+                                <span class="kpi-value" data-count="87" data-suffix="%">0%</span>
+                            </div>
+                            <div class="kpi">
+                                <span class="kpi-label">Accuracy</span>
+                                <span class="kpi-value" data-count="99" data-suffix="%">0%</span>
+                            </div>
+                            <div class="kpi">
+                                <span class="kpi-label">Insights</span>
+                                <span class="kpi-value" data-count="360" data-suffix="°">0°</span>
+                            </div>
+                        </div>
+                        <div class="dash-chart">
+                            <div class="bar" style="--h: 42%"></div>
+                            <div class="bar" style="--h: 64%"></div>
+                            <div class="bar" style="--h: 50%"></div>
+                            <div class="bar bar-accent" style="--h: 82%"></div>
+                            <div class="bar" style="--h: 58%"></div>
+                            <div class="bar bar-accent" style="--h: 94%"></div>
+                            <div class="bar" style="--h: 70%"></div>
+                        </div>
+                        <svg class="dash-line" viewBox="0 0 300 60" preserveAspectRatio="none">
+                            <path class="line-path" d="M0,50 C40,42 60,20 95,26 C130,32 150,44 185,30 C220,16 250,18 300,6"
+                                  fill="none" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="float-chip chip-a"><i class="fas fa-magnifying-glass-chart"></i> Research</div>
+                <div class="float-chip chip-b"><i class="fas fa-brain"></i> Analytics</div>
+                <div class="float-chip chip-c"><i class="fas fa-bullseye"></i> Strategy</div>
+            </div>
+        </div>
+
+        <div class="hero-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+                <path d="M0,60 C240,90 480,10 720,35 C960,60 1200,80 1440,40 L1440,90 L0,90 Z" fill="#f7f9fc"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow eyebrow-dark"><i class="fas fa-layer-group"></i> What we do</span>
+                <h2 class="section-title">Our <span class="accent">Services</span></h2>
+                <p class="section-sub">
+                    End-to-end research and data expertise — from collection and analysis
+                    to strategy and delivery.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-chart-column"></i></div>
+                    <h3>Financial Analysis</h3>
+                    <p>In-depth financial analysis to support data-driven decisions and growth.</p>
+                    <button class="service-link" onclick="openConsultationModal('Financial Analysis')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Educational Support</h3>
+                    <p>Research and analytical support for academic excellence and impact.</p>
+                    <button class="service-link" onclick="openConsultationModal('Educational Support')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                    <h3>Research Solutions</h3>
+                    <p>Comprehensive research solutions tailored to your unique needs.</p>
+                    <button class="service-link" onclick="openConsultationModal('Research Solutions')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Collection &amp; Management</h3>
+                    <p>Accurate data collection, cleaning and management for reliable insights.</p>
+                    <button class="service-link" onclick="openConsultationModal('Data Collection & Management')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Predictive &amp; User Behaviour Analytics</h3>
+                    <p>Leverage predictive models and behaviour analytics to understand patterns and drive results.</p>
+                    <button class="service-link" onclick="openConsultationModal('Predictive & User Behaviour Analytics')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-file-pen"></i></div>
+                    <h3>Proposal Writing &amp; Project Development</h3>
+                    <p>Professional proposals and end-to-end project development tailored to your goals.</p>
+                    <button class="service-link" onclick="openConsultationModal('Proposal Writing & Project Development')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="section why-us" id="why-us">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fas fa-medal"></i> Why DIF Consult</span>
+                <h2 class="section-title light">Built on data. <span class="accent">Driven by results.</span></h2>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar reveal">
+                    <div class="pillar-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Adaptive Strategies</h3>
+                    <p>Innovative solutions that adapt to changing market conditions.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Data-Driven Insights</h3>
+                    <p>Accurate and reliable data that empowers you to make confident decisions.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-icon"><i class="fas fa-users"></i></div>
+                    <h3>Expert Team</h3>
+                    <p>Experienced professionals committed to delivering quality and value.</p>
+                </div>
+                <div class="pillar reveal">
+                    <div class="pillar-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                    <h3>Measurable Impact</h3>
+                    <p>Turning insights into strategies that deliver real, measurable results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow eyebrow-dark"><i class="fas fa-route"></i> How we work</span>
+                <h2 class="section-title">From raw data to <span class="accent">real results</span></h2>
+                <p class="section-sub">A clear, collaborative process at every step.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <span class="step-num">01</span>
+                    <h3>Discover</h3>
+                    <p>We listen first — understanding your goals, questions and the data you already have.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">02</span>
+                    <h3>Analyse</h3>
+                    <p>We collect, clean and analyse your data with rigorous, proven methods.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">03</span>
+                    <h3>Strategise</h3>
+                    <p>Insights become clear, practical strategies tailored to your context.</p>
+                </div>
+                <div class="step reveal">
+                    <span class="step-num">04</span>
+                    <h3>Deliver</h3>
+                    <p>We deliver results you can measure — and stay with you as you grow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+        <div class="container cta-inner reveal">
+            <div>
+                <h2>Your Data. Our Expertise. <span>Real Results.</span></h2>
+                <p>Partner with DIF Consult to transform your data into growth and success.</p>
+            </div>
+            <button class="btn btn-light btn-lg" onclick="openConsultationModal()">
+                Let's Work Together <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-copy reveal">
+                <span class="eyebrow eyebrow-dark"><i class="fas fa-comments"></i> Contact us</span>
+                <h2 class="section-title">Let's <span class="accent">talk</span></h2>
+                <p class="section-sub">
+                    Have a project, dataset or research question in mind?
+                    Reach out — we typically respond within 1–3 working days.
+                </p>
+
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-ico"><i class="fas fa-phone"></i></span>
+                        <div>
+                            <a href="tel:+233204917812">+233 20 491 7812</a>
+                            <a href="tel:+233557075584">+233 55 707 5584</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-ico"><i class="fas fa-envelope"></i></span>
+                        <a href="mailto:info@difconsult.com">info@difconsult.com</a>
+                    </li>
+                    <li>
+                        <span class="contact-ico"><i class="fas fa-location-dot"></i></span>
+                        <span>Accra, Ghana</span>
+                    </li>
+                    <li>
+                        <span class="contact-ico"><i class="fas fa-globe"></i></span>
+                        <a href="https://www.difconsult.com" target="_blank" rel="noopener">www.difconsult.com</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-card reveal">
+                <div class="contact-card-art" aria-hidden="true">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Ready for smarter decisions?</h3>
+                <p>Book a free consultation and tell us what you're working on.</p>
+                <button class="btn btn-primary btn-lg btn-block" onclick="openConsultationModal()">
+                    Get a Consultation <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="brand">
+                    <img src="assets/logo.svg" alt="DIF Consult logo" class="brand-logo">
+                    <span class="brand-name light">DIF <em>CONSULT</em></span>
+                </a>
+                <p>Insights. Strategy. Impact.<br>Data-driven solutions for smarter decisions and growth.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#services">Financial Analysis</a>
+                <a href="#services">Research Solutions</a>
+                <a href="#services">Data Collection &amp; Management</a>
+                <a href="#services">Predictive Analytics</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#why-us">Why Us</a>
+                <a href="#process">Our Process</a>
+                <a href="#contact">Contact</a>
+                <button class="footer-link-btn" onclick="openConsultationModal()">Get a Consultation</button>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="tel:+233204917812"><i class="fas fa-phone"></i> +233 20 491 7812</a>
+                <a href="mailto:info@difconsult.com"><i class="fas fa-envelope"></i> info@difconsult.com</a>
+                <span><i class="fas fa-location-dot"></i> Accra, Ghana</span>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year">2026</span> DIF Consult. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============ CONSULTATION MODAL ============ -->
+    <div class="modal" id="consultationModal" role="dialog" aria-modal="true" aria-labelledby="consultationTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="consultationTitle">Get a <span class="accent">Consultation</span></h2>
+                <button class="close-modal" onclick="closeConsultationModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="consultationForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="req">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required
+                                   autocomplete="given-name" placeholder="e.g. Ama">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="req">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required
+                                   autocomplete="family-name" placeholder="e.g. Mensah">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="req">*</span></label>
+                        <input type="email" id="email" name="email" required
+                               autocomplete="email" placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject <span class="req">*</span></label>
+                        <input type="text" id="subject" name="subject" required
+                               placeholder="e.g. Research Solutions for my organisation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="req">*</span></label>
+                        <textarea id="message" name="message" rows="5" required
+                                  placeholder="Tell us about your project, data or research needs..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="consultSubmitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+
+                    <div class="status-message" id="consultationStatusMessage" role="status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

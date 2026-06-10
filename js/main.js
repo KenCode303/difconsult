@@ -1,0 +1,217 @@
+/* ==========================================================================
+   DIF Consult — site behaviour
+   ========================================================================== */
+
+// Consultation form Google Apps Script URL — see CONSULTATION-FORM-SETUP.md
+const CONSULTATION_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+/* --------------------------------------------------------------------------
+   Navbar: scrolled state, mobile menu, active link highlighting
+   -------------------------------------------------------------------------- */
+
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+}
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
+
+navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+});
+
+function closeMobileMenu() {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+}
+
+navLinks.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', closeMobileMenu);
+});
+
+// Highlight the nav link of the section currently in view
+const sections = document.querySelectorAll('section[id]');
+const linkMap = new Map(
+    Array.from(document.querySelectorAll('.nav-link')).map((link) => [
+        link.getAttribute('href').slice(1),
+        link,
+    ])
+);
+
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            document.querySelectorAll('.nav-link').forEach((l) => l.classList.remove('active'));
+            const link = linkMap.get(entry.target.id);
+            if (link) link.classList.add('active');
+        });
+    },
+    { rootMargin: '-40% 0px -55% 0px' }
+);
+sections.forEach((s) => sectionObserver.observe(s));
+
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   -------------------------------------------------------------------------- */
+
+// ?noanim disables entrance animations (also a fallback for testing tools)
+const noAnim = new URLSearchParams(location.search).has('noanim');
+
+if (noAnim) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+} else {
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   Hero KPI counters
+   -------------------------------------------------------------------------- */
+
+function animateCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+
+    function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+
+const counterObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.6 }
+);
+document.querySelectorAll('.kpi-value[data-count]').forEach((el) => {
+    if (noAnim) {
+        el.textContent = el.dataset.count + (el.dataset.suffix || '');
+    } else {
+        counterObserver.observe(el);
+    }
+});
+
+/* --------------------------------------------------------------------------
+   Consultation modal
+   -------------------------------------------------------------------------- */
+
+const consultationModal = document.getElementById('consultationModal');
+const consultationForm = document.getElementById('consultationForm');
+const consultationStatusMessage = document.getElementById('consultationStatusMessage');
+const consultSubmitBtn = document.getElementById('consultSubmitBtn');
+
+function openConsultationModal(subject) {
+    if (typeof subject === 'string' && subject) {
+        document.getElementById('subject').value = subject;
+    }
+    consultationModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('firstName').focus(), 350);
+}
+
+function closeConsultationModal() {
+    consultationModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+consultationModal.addEventListener('click', (e) => {
+    if (e.target === consultationModal) closeConsultationModal();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && consultationModal.classList.contains('active')) {
+        closeConsultationModal();
+    }
+});
+
+/* --------------------------------------------------------------------------
+   Consultation form submission (Google Apps Script backend)
+   -------------------------------------------------------------------------- */
+
+function setStatus(type, message) {
+    consultationStatusMessage.className = `status-message ${type}`;
+    consultationStatusMessage.textContent = message;
+}
+
+consultationForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!consultationForm.reportValidity()) return;
+
+    const formData = new FormData(consultationForm);
+    const data = {
+        firstName: formData.get('firstName').trim(),
+        lastName: formData.get('lastName').trim(),
+        email: formData.get('email').trim(),
+        subject: formData.get('subject').trim(),
+        message: formData.get('message').trim(),
+        timestamp: new Date().toISOString(),
+        type: 'consultation',
+    };
+
+    consultSubmitBtn.disabled = true;
+    consultSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    setStatus('pending', 'Submitting your request...');
+
+    try {
+        const response = await fetch(CONSULTATION_GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(data),
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        setStatus('success', '✅ Request submitted! We will reach out within 1–3 working days.');
+        consultationForm.reset();
+
+        setTimeout(() => {
+            consultSubmitBtn.disabled = false;
+            consultSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Request';
+            setStatus('', '');
+            closeConsultationModal();
+        }, 3000);
+    } catch (error) {
+        console.error('Error submitting consultation form:', error);
+        setStatus('error', '❌ Something went wrong. Please try again or email info@difconsult.com.');
+        consultSubmitBtn.disabled = false;
+        consultSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Request';
+    }
+});
+
+/* --------------------------------------------------------------------------
+   Footer year
+   -------------------------------------------------------------------------- */
+
+document.getElementById('year').textContent = new Date().getFullYear();
