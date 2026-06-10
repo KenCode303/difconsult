@@ -573,12 +573,18 @@ img { max-width: 100%; display: block; }
 
 .photo-frame {
     position: relative;
-    border-radius: 22px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-lg);
     animation: floatY 8s ease-in-out infinite;
     margin: 0;
+    /* Feather all four edges so the media dissolves into the page background */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0, #000 11%, #000 89%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 11%, #000 89%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right, transparent 0, #000 11%, #000 89%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 11%, #000 89%, transparent 100%);
+            mask-composite: intersect;
 }
 
 .photo-frame img {
@@ -1231,6 +1237,32 @@ img { max-width: 100%; display: block; }
     margin-bottom: 1.8rem;
     position: relative;
 }
+
+/* Strategy Impact stat chip (moved from the hero): glassy navy to match the
+   card, orange accents, gently bobbing */
+.contact-float {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 1.9rem;
+    animation: floatY 6s -2.5s ease-in-out infinite;
+}
+
+.contact-float .float-ico {
+    background: rgba(242, 103, 12, 0.18);
+    border-color: rgba(242, 103, 12, 0.5);
+    color: var(--orange-400);
+}
+
+.contact-float .float-title { color: #fff; }
+.contact-float .float-value { color: var(--orange-400); }
+.contact-float .float-foot { color: rgba(255, 255, 255, 0.6); }
+.contact-float .spark path { stroke: #4ade80; }
 
 /* ==========================================================================
    Footer
