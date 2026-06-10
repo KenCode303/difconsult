@@ -1192,11 +1192,27 @@ img { max-width: 100%; display: block; }
 .footer-link-btn:hover { text-decoration: underline; }
 
 .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding: 1.4rem 0;
-    text-align: center;
     font-size: 0.85rem;
     color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-credit a {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s;
+}
+.footer-credit a:hover { color: var(--orange-400); }
+
+@media (max-width: 640px) {
+    .footer-bottom { justify-content: center; text-align: center; }
 }
 
 /* ==========================================================================
