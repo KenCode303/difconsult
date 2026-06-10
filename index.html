@@ -446,6 +446,9 @@
             </div>
             <div class="modal-body">
                 <form id="consultationForm" novalidate>
+                    <!-- Spam honeypot: hidden from real users; bots that fill it are dropped. -->
+                    <input type="text" name="company" tabindex="-1" autocomplete="off"
+                           aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="firstName">First Name <span class="req">*</span></label>

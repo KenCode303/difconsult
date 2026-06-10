@@ -1,71 +1,74 @@
-# Consultation Form Backend Setup
+# Consultation Form Backend Setup (Resend + Cloudflare Worker)
 
-The "Get a Consultation" form collects these fields and stores submissions in a
-Google Sheet via a Google Apps Script web app (no server required):
+The "Get a Consultation" form sends email **from `info@difconsult.com`** (your
+Namecheap Private Email domain — not Gmail). When someone submits:
 
-- First Name (required)
-- Last Name (required)
-- Email (required)
-- Subject (required)
-- Message (required)
+1. You get the lead at **info@difconsult.com** (Reply-To is set to the sender,
+   so you reply straight to them).
+2. The sender gets a branded **auto-reply from info@difconsult.com**.
 
-## Setup Instructions
+Both emails go out through **Resend** (an HTTPS email API) called by a small
+**Cloudflare Worker**, so the API key never lives in the browser.
 
-### 1. Create a Google Sheet
+> Why a Worker and not the site itself? The site is on GitHub Pages (static) —
+> no server. And raw SMTP is blocked on most platforms. A Worker over HTTPS is
+> the reliable way to send from your domain.
 
-1. Go to [Google Sheets](https://sheets.google.com)
-2. Create a new spreadsheet (e.g. "DIF Consult — Consultation Requests")
-3. Copy the Sheet ID from the URL (the long string between `/d/` and `/edit`)
+---
 
-### 2. Create the Google Apps Script
+## 1. Verify `difconsult.com` in Resend (one-time)
 
-1. Go to [Google Apps Script](https://script.google.com)
-2. Click **New Project** and name it "DIF Consult Consultation Backend"
-3. Delete the default code and paste the contents of `consultation-backend.gs.js`
-4. Click Save
+1. Create an account at **resend.com** → **Domains → Add Domain** → `difconsult.com`.
+2. It shows DNS records (DKIM `resend._domainkey`, an `MX`/`TXT` on `send`).
+3. Add them in **Cloudflare → difconsult.com → DNS** (all **DNS only / grey cloud**).
+   - The `send` SPF is on a subdomain, so it does **not** conflict with your
+     existing email/SPF records — leave those alone.
+4. Back in Resend, click **Verify** → wait for **Verified**.
+5. **API Keys → Create API Key** → copy it (`re_…`). You only see it once.
 
-### 3. Configure Script Properties
+## 2. Deploy the Worker
 
-1. In the Apps Script editor, go to **Project Settings > Script properties**
-2. Add a new property:
-   - **Property**: `CONSULTATION_SHEET_ID`
-   - **Value**: the Sheet ID from step 1
-3. Click Save
+From this repo:
 
-### 4. Deploy as Web App
+```bash
+cd worker
+npm install -g wrangler      # if you don't have it
+wrangler login               # opens Cloudflare auth
+wrangler secret put RESEND_API_KEY   # paste the re_… key when prompted
+wrangler deploy
+```
 
-1. Click **Deploy > New deployment**
-2. Select type **Web app**
-3. Configure:
-   - **Execute as**: Me
-   - **Who has access**: Anyone
-4. Click **Deploy** and copy the Web App URL
+`wrangler deploy` prints the Worker URL, e.g.
+`https://difconsult-consultation.<your-subdomain>.workers.dev`.
 
-### 5. Update the Website
+## 3. Point the form at the Worker
 
-1. Open `js/main.js`
-2. Find: `const CONSULTATION_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';`
-3. Replace the placeholder URL with your Web App URL
-4. Deploy the website
+In **`js/main.js`**, set:
 
-## Testing
+```js
+const CONSULTATION_ENDPOINT = 'https://difconsult-consultation.<your-subdomain>.workers.dev';
+```
 
-Visit the Web App URL directly in a browser — it should return a JSON response
-confirming the backend is running. Then submit the form on the site and check
-that a row appears in the Google Sheet.
+(Use the exact URL from `wrangler deploy`.) Commit + push — GitHub Pages
+redeploys automatically.
 
-## Data Structure
+## 4. Test
 
-Submissions are stored with these columns:
+Open `https://difconsult.com`, submit the form with your own email. You should:
+- receive the lead at **info@difconsult.com**, and
+- receive the **auto-reply from info@difconsult.com** at the address you entered.
 
-| Timestamp | First Name | Last Name | Email | Subject | Message | Type |
-|-----------|-----------|-----------|-------|---------|---------|------|
+---
 
-## Troubleshooting
+## Notes
 
-- **CORS errors**: ensure the Web App is deployed with "Who has access: Anyone"
-  and the form posts with `Content-Type: text/plain` (already configured).
-- **No rows appearing**: verify `CONSULTATION_SHEET_ID` is correct and check the
-  Apps Script execution logs.
-- **Form not submitting**: check the browser console and confirm the Web App URL
-  in `js/main.js` is correct.
+- **From address / branding:** edit `TO_INBOX`, `FROM`, and the email HTML at
+  the top of `worker/consultation-worker.js`.
+- **Spam:** a hidden honeypot field (`company`) drops bots automatically. For
+  more, add Cloudflare Turnstile later.
+- **Allowed origins:** the Worker only accepts requests from `difconsult.com` /
+  `www.difconsult.com` (see `ALLOWED_ORIGINS`).
+- **Cost:** Cloudflare Workers free tier (100k requests/day) and Resend free
+  tier (3,000 emails/month) — far beyond a consultation form's needs.
+- **`consultation-backend.gs.js` is now superseded** by this Worker and can be
+  deleted (it used Google Apps Script, which sent via Google, not your domain).

@@ -2,8 +2,10 @@
    DIF Consult — site behaviour
    ========================================================================== */
 
-// Consultation form Google Apps Script URL — see CONSULTATION-FORM-SETUP.md
-const CONSULTATION_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+// Consultation form backend — Cloudflare Worker that emails via Resend from
+// info@difconsult.com. After deploying the Worker, paste its URL here.
+// See CONSULTATION-FORM-SETUP.md.
+const CONSULTATION_ENDPOINT = 'https://difconsult-consultation.<YOUR-SUBDOMAIN>.workers.dev';
 
 /* --------------------------------------------------------------------------
    Navbar: scrolled state, mobile menu, active link highlighting
@@ -196,6 +198,7 @@ consultationForm.addEventListener('submit', async (e) => {
         email: formData.get('email').trim(),
         subject: formData.get('subject').trim(),
         message: formData.get('message').trim(),
+        company: formData.get('company') || '', // spam honeypot (hidden field)
         timestamp: new Date().toISOString(),
         type: 'consultation',
     };
@@ -205,9 +208,9 @@ consultationForm.addEventListener('submit', async (e) => {
     setStatus('pending', 'Submitting your request...');
 
     try {
-        const response = await fetch(CONSULTATION_GOOGLE_SCRIPT_URL, {
+        const response = await fetch(CONSULTATION_ENDPOINT, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain' },
+            headers: { 'Content-Type': 'text/plain' }, // text/plain avoids a CORS preflight; the Worker parses JSON
             body: JSON.stringify(data),
         });
 
