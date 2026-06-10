@@ -781,12 +781,16 @@ img { max-width: 100%; display: block; }
 .marquee-group img {
     height: 52px;
     width: auto;
-    filter: grayscale(1);
-    opacity: 0.72;
-    transition: filter 0.3s, opacity 0.3s;
+    filter: grayscale(0.5) saturate(0.95);
+    opacity: 0.88;
+    transition: filter 0.3s, opacity 0.3s, transform 0.3s var(--ease);
 }
 
-.marquee-group img:hover { filter: none; opacity: 1; }
+.marquee-group img:hover {
+    filter: grayscale(0) saturate(1.2) brightness(1.1);
+    opacity: 1;
+    transform: scale(1.1);
+}
 
 .marquee-group .marquee-mark { height: 44px; }
 
