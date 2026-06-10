@@ -247,7 +247,7 @@ img { max-width: 100%; display: block; }
     align-items: center;
     background: linear-gradient(170deg, #ffffff 0%, #fffdfb 60%, #fdf6f0 100%);
     color: var(--ink);
-    padding: 8.5rem 0 5rem;
+    padding: 8.5rem 0 3rem;
     overflow: hidden;
 }
 
@@ -328,32 +328,7 @@ img { max-width: 100%; display: block; }
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 2.8rem;
 }
-
-.trusted p {
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 0.9rem;
-}
-
-.trusted-logos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.6rem;
-}
-
-.trusted-logos span {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    color: #9aa7ba;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-}
-.trusted-logos span:nth-child(2) { font-weight: 600; font-style: italic; }
-.trusted-logos span:nth-child(4) { font-weight: 500; }
 
 /* --- Hero dashboard visual --- */
 
@@ -776,7 +751,7 @@ img { max-width: 100%; display: block; }
    Highlights (under hero)
    ========================================================================== */
 
-.highlights { padding: 3.5rem 0 0.5rem; }
+.highlights { padding: 2rem 0 0.5rem; }
 
 .highlights-grid {
     display: grid;
@@ -1417,7 +1392,7 @@ img { max-width: 100%; display: block; }
     .hero { padding-top: 8.5rem; }
     .hero-copy { text-align: center; }
     .hero-sub { margin-inline: auto; }
-    .hero-actions, .trusted-logos { justify-content: center; }
+    .hero-actions { justify-content: center; }
     .hero-visual { max-width: 640px; margin-inline: auto; width: 100%; }
     .hero-ring { right: 6%; }
 
@@ -1471,6 +1446,4 @@ img { max-width: 100%; display: block; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
     .hero-ring, .hero-dots { display: none; }
-    .trusted-logos { gap: 1.1rem; }
-    .trusted-logos span { font-size: 0.88rem; }
 }
