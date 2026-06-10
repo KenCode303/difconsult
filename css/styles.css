@@ -373,6 +373,19 @@ img { max-width: 100%; display: block; }
 
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
 
+/* Fine grid lines over the right two-thirds, fading out toward the left */
+.hero-grid {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 66.666%;
+    background-image:
+        linear-gradient(rgba(27, 51, 88, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 51, 88, 0.08) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+}
+
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Thick pastel shapes, Zoho Analytics style */

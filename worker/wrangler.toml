@@ -1,0 +1,6 @@
+# Cloudflare Worker config for the DIF Consult consultation form backend.
+# Deploy from this folder:  cd worker && npx wrangler deploy
+# Set the Resend key (never commit it): npx wrangler secret put RESEND_API_KEY
+name = "difconsult-consultation"
+main = "consultation-worker.js"
+compatibility_date = "2024-11-01"
