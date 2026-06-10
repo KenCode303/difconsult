@@ -365,34 +365,13 @@ img { max-width: 100%; display: block; }
     position: relative;
     display: flex;
     align-items: center;
-    background: linear-gradient(170deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 253, 251, 0.35) 60%, transparent 100%);
+    background: #fff;
     color: var(--ink);
     padding: 8.5rem 0 3rem;
     overflow: hidden;
 }
 
 .hero-bg { position: absolute; inset: 0; pointer-events: none; }
-
-.hero-dots {
-    position: absolute;
-    width: 220px; height: 160px;
-    background-image: radial-gradient(rgba(27, 51, 88, 0.18) 1.5px, transparent 1.5px);
-    background-size: 18px 18px;
-}
-.hero-dots-1 { top: 90px; right: 4%; }
-.hero-dots-2 { bottom: 60px; left: 38%; opacity: 0.6; }
-
-/* Fine Zoho-style grid, fading toward the edges */
-.hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(27, 51, 88, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27, 51, 88, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
-}
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -477,14 +456,15 @@ img { max-width: 100%; display: block; }
 
 .why-us .eyebrow { color: var(--orange-400); }
 
+/* Zoho Puvi-style headline: heavy neutral grotesque, near-black */
 .hero-title {
-    font-family: var(--font-display);
+    font-family: 'Inter', sans-serif;
     font-size: clamp(3rem, 6.4vw, 4.9rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     margin-bottom: 1.4rem;
-    color: var(--navy-900);
+    color: #101116;
 }
 
 /* Shimmering accent word */
@@ -1403,6 +1383,5 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .hero-dots { display: none; }
     .shape-arrow { opacity: 0.30; width: 300px; bottom: -3%; right: -16%; }
 }
