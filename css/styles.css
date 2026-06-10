@@ -178,16 +178,16 @@ img { max-width: 100%; display: block; }
     to { transform: rotate(360deg); }
 }
 
-/* Animated colour-shifting brand name (PKI-style gradient sweep) */
+/* Brand wordmark: DIF sweeps navy shades, CONSULT sweeps orange shades */
 .brand-name {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.45rem;
-    letter-spacing: 0.05em;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
     background: linear-gradient(90deg,
-        var(--navy-950) 0%, var(--navy-900) 30%,
-        var(--orange-600) 50%,
-        var(--navy-900) 70%, var(--navy-950) 100%);
+        var(--navy-950) 0%, var(--navy-700) 25%,
+        #34568c 50%,
+        var(--navy-700) 75%, var(--navy-950) 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -195,13 +195,24 @@ img { max-width: 100%; display: block; }
     -webkit-text-fill-color: transparent;
     animation: brandShift 5s linear infinite;
 }
-.brand-name em { font-style: normal; }
+
+.brand-name em {
+    font-style: normal;
+    background: linear-gradient(90deg,
+        var(--orange-600) 0%, var(--orange-500) 25%,
+        var(--orange-400) 50%,
+        var(--orange-500) 75%, var(--orange-600) 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: brandShift 5s linear infinite;
+}
 
 .brand-name.light {
     background: linear-gradient(90deg,
-        #ffffff 0%, #ffffff 30%,
-        var(--orange-400) 50%,
-        #ffffff 70%, #ffffff 100%);
+        #eef3fa 0%, #c4d3e8 25%,
+        #ffffff 50%,
+        #c4d3e8 75%, #eef3fa 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
