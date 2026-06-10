@@ -402,12 +402,6 @@ img { max-width: 100%; display: block; }
     animation: floatY 12s -3s ease-in-out infinite;
 }
 
-.shape-ribbon {
-    width: clamp(320px, 44vw, 640px);
-    bottom: -10%;
-    left: -9%;
-    opacity: 0.8;
-}
 
 
 .hero-blob {
@@ -546,7 +540,12 @@ img { max-width: 100%; display: block; }
 
 /* --- Hero dashboard visual --- */
 
-.hero-visual { position: relative; }
+.hero-visual {
+    position: relative;
+    max-width: 580px;
+    width: 100%;
+    justify-self: end;
+}
 
 @keyframes floatY {
     0%, 100% { transform: translateY(0); }
@@ -1399,5 +1398,4 @@ img { max-width: 100%; display: block; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
     .hero-dots { display: none; }
     .shape-arrow { opacity: 0.18; width: 300px; top: 1%; right: -16%; }
-    .shape-ribbon { opacity: 0.45; }
 }
