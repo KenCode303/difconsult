@@ -1399,7 +1399,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .shape-arrow { opacity: 0.16; width: 220px; bottom: 1%; left: -8%; right: auto; }
+    .shape-arrow { opacity: 0.12; width: 180px; bottom: 1%; right: -6%; left: auto; }
 
     .brand-logo { height: 42px; width: 42px; }
     .brand-row small, .brand-row em { font-size: 0.96rem; }
