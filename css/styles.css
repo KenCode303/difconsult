@@ -170,8 +170,8 @@ img { max-width: 100%; display: block; }
 }
 
 .brand-logo {
-    height: 38px;
-    width: 38px;
+    height: 56px;
+    width: 56px;
     animation: logoSpin 14s linear infinite;
     filter: drop-shadow(0 3px 8px rgba(242, 103, 12, 0.25));
 }
@@ -181,49 +181,52 @@ img { max-width: 100%; display: block; }
 }
 
 /* Zoho Analytics-style stacked brand lockup: small DIF over bold Consult */
+/* Brand lockup: DIF CONSULT with tagline beneath, like the brand mockup */
 .brand-name {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.5rem;
-    line-height: 1.02;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    line-height: 1;
     white-space: nowrap;
     font-family: var(--font-display);
 }
 
-/* DIF: colour-cycling gradient text */
-.brand-name small {
-    font-size: 1.32rem;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    background: linear-gradient(120deg,
-        var(--orange-500), #e85d9c 28%, #8b5cf6 55%, #2e86c1 80%, var(--orange-500));
-    background-size: 350% 350%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: difShift 7s ease-in-out infinite;
+.brand-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.42rem;
 }
 
-@keyframes difShift {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.brand-name em {
-    font-style: normal;
-    font-size: 1.32rem;
+.brand-row small {
+    font-size: 1.28rem;
     font-weight: 800;
-    letter-spacing: -0.015em;
+    letter-spacing: 0.05em;
     color: var(--navy-950);
+}
+
+.brand-row em {
+    font-style: normal;
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--orange-500);
     transition: color 0.3s var(--ease);
 }
 
-.brand:hover .brand-name em { color: var(--orange-600); }
+.brand:hover .brand-row em { color: var(--orange-600); }
 
-.brand-name.light em { color: #fff; }
+.brand-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy-700);
+}
+
+.brand-name.light .brand-row small { color: #fff; }
+.brand-name.light .brand-row em { color: var(--orange-400); }
+.brand-name.light .brand-tag { color: rgba(255, 255, 255, 0.65); }
 
 @keyframes brandShift {
     to { background-position: -250% center; }
@@ -1328,9 +1331,9 @@ img { max-width: 100%; display: block; }
     .nav-links { gap: 1.05rem; }
     .nav-link { font-size: 0.88rem; }
     .nav-cta { padding: 0.55rem 0.95rem; font-size: 0.82rem; }
-    .brand-name small { font-size: 1.12rem; }
-    .brand-name em { font-size: 1.12rem; }
-    .brand-logo { height: 34px; width: 34px; }
+    .brand-row small, .brand-row em { font-size: 1.05rem; }
+    .brand-tag { font-size: 0.5rem; }
+    .brand-logo { height: 44px; width: 44px; }
 
     .hero-inner { grid-template-columns: 1fr; gap: 4rem; }
     .hero { padding-top: 8.5rem; }
