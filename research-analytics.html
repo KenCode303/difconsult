@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research &amp; Analytics | DIF Consult</title>
+    <meta name="description" content="DIF Consult research and analytics services in Ghana — field data collection across all sixteen regions, qualitative and quantitative research, surveys and decision-ready analytics.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@800;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Cloudflare Turnstile (anti-bot for the consultation form) -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <link rel="stylesheet" href="css/styles.css?v=20260610z">
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <img src="assets/logo.png" alt="DIF Consult logo" class="brand-logo">
+                <span class="brand-name">
+                    <span class="brand-row"><small>DIF</small><em>CONSULT</em></span>
+                    <span class="brand-tag">Research. Data. Strategy.</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="index.html#services" class="nav-link">Services <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html#svc-financial"><i class="fas fa-chart-column"></i> Financial Analysis</a>
+                        <a href="index.html#svc-educational"><i class="fas fa-graduation-cap"></i> Educational Support</a>
+                        <a href="index.html#svc-research"><i class="fas fa-magnifying-glass-chart"></i> Research Solutions</a>
+                        <a href="index.html#svc-data"><i class="fas fa-database"></i> Data Collection &amp; Management</a>
+                        <a href="index.html#svc-predictive"><i class="fas fa-brain"></i> Predictive &amp; Behaviour Analytics</a>
+                        <a href="index.html#svc-proposal"><i class="fas fa-file-pen"></i> Proposal Writing &amp; Projects</a>
+                    </div>
+                </div>
+                <a href="index.html#why-us" class="nav-link">Why Us</a>
+                <a href="index.html#process" class="nav-link">Our Process</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+                <button class="btn btn-primary nav-cta" onclick="openConsultationModal()">
+                    Get a Consultation <i class="fas fa-arrow-right"></i>
+                </button>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ PAGE HERO ============ -->
+    <section class="page-hero">
+        <div class="container">
+            <a href="index.html" class="page-crumb"><i class="fas fa-arrow-left"></i> Back to home</a>
+            <span class="eyebrow"><i class="fas fa-chart-simple"></i> Research &amp; Analytics</span>
+            <h1>Field-tested research. Decision-ready analytics.</h1>
+            <p class="page-sub">
+                High-quality data gathered across Ghana — analysed with rigour and
+                delivered as insight you can act on.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="page-intro reveal">
+                <p>
+                    As a research consultancy, we understand that collecting <strong>accurate and
+                    reliable data</strong> is essential to any research project. That is why DIF Consult
+                    has put rigorous processes in place to help you gather high-quality data from
+                    the field — and to turn that data into insight your organisation can act on.
+                </p>
+                <p>
+                    Our research services cover a wide range of areas, including
+                    <strong>agricultural surveys, healthcare surveys, political and electoral surveys,
+                    financial surveys, educational surveys, and household and enterprise
+                    surveys</strong>. We leverage digital data-collection tools to reach respondents in
+                    constituencies and districts across all sixteen regions of Ghana, so your
+                    findings reflect the people and markets that matter to you.
+                </p>
+                <p>
+                    Our techniques are both <strong>qualitative</strong> — in-depth interviews, key informant
+                    interviews and focus group discussions — and <strong>quantitative</strong>, built on
+                    structured questionnaires, statistically sound sampling and careful data
+                    cleaning. The result: research you can defend, and analytics you can build
+                    decisions on.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Survey Design &amp; Sampling</h3>
+                    <p>Questionnaires, sampling frames and study designs built around your research questions — not the other way round.</p>
+                    <button class="service-link" onclick="openConsultationModal('Survey Design & Sampling')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-route"></i></div>
+                    <h3>Field Data Collection</h3>
+                    <p>Trained enumerators with digital tools collecting data in communities, schools, clinics, farms and markets nationwide.</p>
+                    <button class="service-link" onclick="openConsultationModal('Field Data Collection')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Qualitative Research</h3>
+                    <p>In-depth interviews, key informant interviews and focus group discussions that capture the “why” behind the numbers.</p>
+                    <button class="service-link" onclick="openConsultationModal('Qualitative Research')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-square-root-variable"></i></div>
+                    <h3>Quantitative Analysis</h3>
+                    <p>Statistical analysis and modelling that turn raw survey data into defensible findings and clear recommendations.</p>
+                    <button class="service-link" onclick="openConsultationModal('Quantitative Analysis')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Cleaning &amp; Management</h3>
+                    <p>Validation, cleaning and secure management of your datasets, so every analysis starts from trustworthy data.</p>
+                    <button class="service-link" onclick="openConsultationModal('Data Cleaning & Management')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Reporting &amp; Visualisation</h3>
+                    <p>Reports, dashboards and presentations that make your findings easy to share with boards, funders and stakeholders.</p>
+                    <button class="service-link" onclick="openConsultationModal('Reporting & Visualisation')">
+                        Request this service <i class="fas fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+        <div class="container cta-inner reveal">
+            <div>
+                <h2>Have a research question in mind?</h2>
+                <p>Tell us what you need to know — we'll design the study that answers it.</p>
+            </div>
+            <button class="btn btn-light btn-lg" onclick="openConsultationModal('Research & Analytics')">
+                Get a Consultation <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="assets/logo.png" alt="DIF Consult logo" class="brand-logo">
+                    <span class="brand-name light">
+                        <span class="brand-row"><small>DIF</small><em>CONSULT</em></span>
+                        <span class="brand-tag">Research. Data. Strategy.</span>
+                    </span>
+                </a>
+                <p>Insights. Strategy. Impact.<br>Data-driven solutions for smarter decisions and growth.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="index.html#services">Financial Analysis</a>
+                <a href="index.html#services">Research Solutions</a>
+                <a href="index.html#services">Data Collection &amp; Management</a>
+                <a href="index.html#services">Predictive Analytics</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="index.html#why-us">Why Us</a>
+                <a href="index.html#process">Our Process</a>
+                <a href="index.html#contact">Contact</a>
+                <button class="footer-link-btn" onclick="openConsultationModal()">Get a Consultation</button>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="tel:+233204917812"><i class="fas fa-phone"></i> +233 20 491 7812</a>
+                <a href="mailto:info@difconsult.com"><i class="fas fa-envelope"></i> info@difconsult.com</a>
+                <span><i class="fas fa-location-dot"></i> Accra, Ghana</span>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year">2026</span> DIF Consult. All rights reserved.</p>
+            <p class="footer-credit">
+                Developed by
+                <a href="https://www.pkicloudconsulting.com/" target="_blank" rel="noopener">PKI Cloud Consulting <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============ CONSULTATION MODAL ============ -->
+    <div class="modal" id="consultationModal" role="dialog" aria-modal="true" aria-labelledby="consultationTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="consultationTitle">Get a <span class="accent">Consultation</span></h2>
+                <button class="close-modal" onclick="closeConsultationModal()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="consultationForm" novalidate>
+                    <!-- Spam honeypot: hidden from real users; bots that fill it are dropped. -->
+                    <input type="text" name="company" tabindex="-1" autocomplete="off"
+                           aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="req">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required
+                                   autocomplete="given-name" placeholder="e.g. Ama">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="req">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required
+                                   autocomplete="family-name" placeholder="e.g. Mensah">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="req">*</span></label>
+                        <input type="email" id="email" name="email" required
+                               autocomplete="email" placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject <span class="req">*</span></label>
+                        <input type="text" id="subject" name="subject" required
+                               placeholder="e.g. Research Solutions for my organisation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message <span class="req">*</span></label>
+                        <textarea id="message" name="message" rows="5" required
+                                  placeholder="Tell us about your project, data or research needs..."></textarea>
+                    </div>
+
+                    <!-- Cloudflare Turnstile: invisible bot check. Replace data-sitekey
+                         with your widget's Site Key (see CONSULTATION-FORM-SETUP.md). -->
+                    <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"
+                         data-theme="light" style="margin-bottom:14px;"></div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="consultSubmitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+
+                    <div class="status-message" id="consultationStatusMessage" role="status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=20260610"></script>
+</body>
+</html>

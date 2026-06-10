@@ -21,7 +21,7 @@
     <!-- Cloudflare Turnstile (anti-bot for the consultation form) -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-    <link rel="stylesheet" href="css/styles.css?v=20260610y">
+    <link rel="stylesheet" href="css/styles.css?v=20260610z">
 </head>
 <body>
 
@@ -120,8 +120,13 @@
 
             <div class="hero-visual reveal">
                 <figure class="photo-frame">
-                    <img src="assets/boardroom.jpg"
-                         alt="DIF Consult analysts reviewing a live data dashboard in a boardroom">
+                    <video class="hero-media" autoplay muted loop playsinline preload="metadata"
+                           poster="assets/gifconsult-poster.jpg">
+                        <source src="assets/gifconsult-hero.mp4" type="video/mp4">
+                    </video>
+                    <!-- Shown on mobile / reduced-motion instead of the video -->
+                    <img class="hero-media-fallback" src="assets/gifconsult-poster.jpg"
+                         alt="DIF Consult analysts reviewing a live data dashboard">
                 </figure>
 
                 <div class="float-card float-card-top" aria-hidden="true">
@@ -155,7 +160,7 @@
                 <div>
                     <h3>Research &amp; Analytics</h3>
                     <p>Deep research and advanced analytics to uncover opportunities and mitigate risk.</p>
-                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    <a href="research-analytics.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>
             <article class="highlight-card reveal">
@@ -163,7 +168,7 @@
                 <div>
                     <h3>Strategy &amp; Advisory</h3>
                     <p>Data-driven strategies tailored to your goals and market realities.</p>
-                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    <a href="strategy-advisory.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>
             <article class="highlight-card reveal">
@@ -171,43 +176,32 @@
                 <div>
                     <h3>Implementation &amp; Impact</h3>
                     <p>We turn strategy into action and track results that drive real growth.</p>
-                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    <a href="implementation-impact.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
                 </div>
             </article>
         </div>
     </section>
 
-    <!-- ============ STATS BAND ============ -->
-    <section class="stats-wrap">
-        <div class="container">
-            <div class="stats-band reveal">
-                <div class="stat">
-                    <span class="stat-ico"><i class="fa-solid fa-users"></i></span>
-                    <div>
-                        <strong>250+</strong>
-                        <span>Clients Served</span>
-                    </div>
+    <!-- ============ TRUSTED BY (rolling logo strip) ============ -->
+    <section class="clients" aria-label="Institutions we have worked with">
+        <p class="clients-label reveal">Trusted by leading institutions across Ghana</p>
+        <div class="marquee reveal">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <img src="assets/clients/knust.png" alt="Kwame Nkrumah University of Science and Technology" loading="lazy">
+                    <img src="assets/clients/legon.png" alt="University of Ghana" loading="lazy">
+                    <img src="assets/clients/ges.png" alt="Ghana Education Service" loading="lazy">
+                    <img src="assets/clients/csu.png" alt="Ghana Christian University College" loading="lazy">
+                    <img src="assets/clients/buc.png" alt="Ghana Baptist University College" loading="lazy">
+                    <img src="assets/clients/difconsult-mark.png" alt="DIF Consult" class="marquee-mark" loading="lazy">
                 </div>
-                <div class="stat">
-                    <span class="stat-ico"><i class="fa-solid fa-earth-africa"></i></span>
-                    <div>
-                        <strong>35+</strong>
-                        <span>Countries Reached</span>
-                    </div>
-                </div>
-                <div class="stat">
-                    <span class="stat-ico"><i class="fa-solid fa-database"></i></span>
-                    <div>
-                        <strong>12.6M+</strong>
-                        <span>Data Points Analyzed</span>
-                    </div>
-                </div>
-                <div class="stat">
-                    <span class="stat-ico"><i class="fa-solid fa-bullseye"></i></span>
-                    <div>
-                        <strong>4.6x</strong>
-                        <span>Average ROI Delivered</span>
-                    </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <img src="assets/clients/knust.png" alt="" loading="lazy">
+                    <img src="assets/clients/legon.png" alt="" loading="lazy">
+                    <img src="assets/clients/ges.png" alt="" loading="lazy">
+                    <img src="assets/clients/csu.png" alt="" loading="lazy">
+                    <img src="assets/clients/buc.png" alt="" loading="lazy">
+                    <img src="assets/clients/difconsult-mark.png" alt="" class="marquee-mark" loading="lazy">
                 </div>
             </div>
         </div>

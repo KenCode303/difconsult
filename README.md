@@ -9,11 +9,15 @@ educational support, and proposal writing & project development.
 ## Structure
 
 ```
-index.html                  Single-page site (hero, services, why us, process, contact)
+index.html                  Main page (hero, trusted-by logos, services, why us, process, contact)
+research-analytics.html     Research & Analytics detail page
+strategy-advisory.html      Strategy & Advisory detail page
+implementation-impact.html  Implementation & Impact detail page
 css/styles.css              All styling (custom CSS, no framework)
 js/main.js                  Navigation, animations, consultation form submission
-assets/logo.svg             Brand mark (orbit/planet)
-consultation-backend.gs.js  Google Apps Script backend for the consultation form
+assets/logo.png             Brand mark (orbit/planet)
+assets/clients/             Partner/institution logos for the rolling strip
+worker/                     Cloudflare Worker backend for the consultation form
 CONSULTATION-FORM-SETUP.md  Backend setup walkthrough
 ```
 
