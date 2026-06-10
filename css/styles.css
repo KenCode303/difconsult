@@ -1414,8 +1414,16 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    /* sits in the free 90px strip right of the headline, clear of all text */
-    .shape-arrow { opacity: 0.42; width: 86px; top: 19%; bottom: auto; right: 1%; left: auto; }
+    /* climbs the right edge beside the headline: bigger, steeper, clear of text */
+    .shape-arrow {
+        opacity: 0.40;
+        width: 160px;
+        top: 12%;
+        bottom: auto;
+        right: -4%;
+        left: auto;
+        rotate: -26deg;
+    }
 
     .brand-logo { height: 42px; width: 42px; }
     .brand-row small, .brand-row em { font-size: 0.96rem; }
