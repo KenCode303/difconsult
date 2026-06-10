@@ -395,10 +395,10 @@ img { max-width: 100%; display: block; }
 .hero-shape { position: absolute; pointer-events: none; }
 
 .shape-arrow {
-    width: clamp(320px, 36vw, 540px);
-    top: -7%;
-    right: 6%;
-    opacity: 0.14;
+    width: clamp(560px, 57vw, 820px);
+    top: 3%;
+    right: 18%;
+    opacity: 0.28;
     animation: floatY 12s -3s ease-in-out infinite;
 }
 
@@ -409,13 +409,6 @@ img { max-width: 100%; display: block; }
     opacity: 0.8;
 }
 
-.shape-stat {
-    width: 150px;
-    top: 14%;
-    left: 2%;
-    opacity: 0.9;
-    animation: floatY 10s -6s ease-in-out infinite;
-}
 
 .hero-blob {
     position: absolute;
@@ -1346,7 +1339,7 @@ img { max-width: 100%; display: block; }
     .hero-sub { margin-inline: auto; }
     .hero-actions { justify-content: center; }
     .hero-visual { max-width: 640px; margin-inline: auto; width: 100%; }
-    .shape-arrow { right: -14%; opacity: 0.12; }
+    .shape-arrow { right: -14%; opacity: 0.22; }
 
     .highlights-grid { grid-template-columns: 1fr; }
     .stats-band { grid-template-columns: repeat(2, 1fr); gap: 1rem 0; }
@@ -1404,7 +1397,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .hero-dots, .shape-stat { display: none; }
-    .shape-arrow { opacity: 0.10; width: 280px; top: 1%; right: -18%; }
+    .hero-dots { display: none; }
+    .shape-arrow { opacity: 0.18; width: 300px; top: 1%; right: -16%; }
     .shape-ribbon { opacity: 0.45; }
 }
