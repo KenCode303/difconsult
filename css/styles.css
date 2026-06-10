@@ -142,15 +142,13 @@ img { max-width: 100%; display: block; }
     inset: 0 0 auto 0;
     z-index: 100;
     padding: 0.9rem 0;
-    background: rgba(34, 56, 96, 0.90);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    background: #071B34;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), padding 0.35s var(--ease);
 }
 
 .navbar.scrolled {
-    background: rgba(34, 56, 96, 0.97);
+    background: #071B34;
     box-shadow: 0 6px 24px rgba(12, 26, 48, 0.30);
     padding: 0.55rem 0;
 }
@@ -335,6 +333,42 @@ img { max-width: 100%; display: block; }
     width: 620px; height: 620px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(242, 103, 12, 0.12), transparent 65%);
+    animation: blobPulse 9s ease-in-out infinite;
+}
+
+@keyframes blobPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.18); opacity: 0.75; }
+}
+
+/* Drifting data particles */
+.hero-particles { position: absolute; inset: 0; }
+
+.hero-particles span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--orange-500);
+    opacity: 0.35;
+    animation: particleDrift var(--d) ease-in-out infinite alternate;
+}
+
+.hero-particles span:nth-child(3n) {
+    background: var(--navy-700);
+    opacity: 0.25;
+}
+.hero-particles span:nth-child(4n) {
+    background: var(--orange-400);
+    opacity: 0.45;
+}
+
+@keyframes particleDrift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(14px, -30px) scale(1.25); }
+    100% { transform: translate(-10px, -54px) scale(0.85); }
 }
 
 .hero-inner {
@@ -371,7 +405,35 @@ img { max-width: 100%; display: block; }
     color: var(--navy-900);
 }
 
-.hero-title .accent { color: var(--orange-500); }
+/* Shimmering accent word */
+.hero-title .accent {
+    background: linear-gradient(110deg,
+        var(--orange-600) 0%, var(--orange-500) 38%,
+        #ffc69a 50%,
+        var(--orange-500) 62%, var(--orange-600) 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brandShift 4.5s linear infinite;
+}
+
+/* Staggered hero entrance */
+.hero-copy .reveal:nth-child(1) { transition-delay: 0.05s; }
+.hero-copy .reveal:nth-child(2) { transition-delay: 0.16s; }
+.hero-copy .reveal:nth-child(3) { transition-delay: 0.27s; }
+.hero-copy .reveal:nth-child(4) { transition-delay: 0.38s; }
+.hero-visual.reveal { transition-delay: 0.3s; }
+
+/* Soft breathing glow on the primary hero CTA */
+.hero-actions .btn-primary {
+    animation: ctaPulse 3s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 8px 22px rgba(242, 103, 12, 0.30); }
+    50%      { box-shadow: 0 10px 38px rgba(242, 103, 12, 0.55); }
+}
 
 .hero-sub {
     font-size: 1.13rem;

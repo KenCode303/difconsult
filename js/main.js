@@ -122,6 +122,27 @@ document.querySelectorAll('.kpi-value[data-count]').forEach((el) => {
 });
 
 /* --------------------------------------------------------------------------
+   Hero mouse parallax (fine pointers only, respects reduced motion)
+   -------------------------------------------------------------------------- */
+
+const heroSection = document.querySelector('.hero');
+const heroVisual = document.querySelector('.hero-visual');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroSection && heroVisual && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    heroSection.addEventListener('mousemove', (e) => {
+        if (!heroVisual.classList.contains('visible')) return;
+        const rect = heroSection.getBoundingClientRect();
+        const dx = (e.clientX - rect.left) / rect.width - 0.5;
+        const dy = (e.clientY - rect.top) / rect.height - 0.5;
+        heroVisual.style.transform = `translate(${dx * 14}px, ${dy * 10}px)`;
+    });
+    heroSection.addEventListener('mouseleave', () => {
+        heroVisual.style.transform = '';
+    });
+}
+
+/* --------------------------------------------------------------------------
    Consultation modal
    -------------------------------------------------------------------------- */
 
