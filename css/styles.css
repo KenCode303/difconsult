@@ -210,19 +210,19 @@ img { max-width: 100%; display: block; }
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: brandShift 5s linear infinite;
+    animation: brandShift 4s linear infinite;
 }
 
 .brand-row small {
     background-image: linear-gradient(90deg,
-        var(--navy-950) 0%, var(--navy-700) 35%, #2e4a77 50%,
-        var(--navy-700) 65%, var(--navy-950) 100%);
+        var(--navy-950) 0%, var(--navy-700) 32%, #4a6da8 50%,
+        var(--navy-700) 68%, var(--navy-950) 100%);
 }
 
 .brand-row em {
     background-image: linear-gradient(90deg,
-        var(--orange-600) 0%, var(--orange-500) 35%, var(--orange-400) 50%,
-        var(--orange-500) 65%, var(--orange-600) 100%);
+        var(--orange-600) 0%, var(--orange-500) 32%, #ffb27c 50%,
+        var(--orange-500) 68%, var(--orange-600) 100%);
 }
 
 .brand-tag {
@@ -1085,8 +1085,6 @@ img { max-width: 100%; display: block; }
     gap: 1rem;
 }
 
-.contact-list li div { display: flex; flex-direction: column; }
-
 .contact-ico {
     width: 46px; height: 46px;
     flex-shrink: 0;
@@ -1210,6 +1208,12 @@ img { max-width: 100%; display: block; }
     transition: color 0.25s;
 }
 .footer-credit a:hover { color: var(--orange-400); }
+.footer-credit a i {
+    font-size: 0.65em;
+    margin-left: 0.2em;
+    opacity: 0.7;
+    vertical-align: 0.1em;
+}
 
 @media (max-width: 640px) {
     .footer-bottom { justify-content: center; text-align: center; }
@@ -1432,16 +1436,19 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    /* tall zigzag climbs the full right margin beside the headline */
+    /* Soft right-edge accent: faint, partially off-canvas, fading at both
+       ends so it reads as background texture rather than an object */
     .shape-arrow { display: none; }
 
     .shape-arrow-m {
         display: block;
-        width: 94px;
-        top: 5%;
-        right: 1%;
-        opacity: 0.42;
-        animation: floatY 12s -3s ease-in-out infinite;
+        width: min(40vw, 170px);
+        top: 50%;
+        right: -7%;
+        transform: translateY(-55%);
+        opacity: 0.26;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
     }
 
     .brand-logo { height: 42px; width: 42px; }
