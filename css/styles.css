@@ -184,25 +184,58 @@ img { max-width: 100%; display: block; }
 .brand-name {
     display: flex;
     flex-direction: row;
-    align-items: baseline;
-    gap: 0.45rem;
+    align-items: center;
+    gap: 0.5rem;
     line-height: 1.02;
     white-space: nowrap;
     font-family: var(--font-display);
 }
 
+/* DIF chip: colour-cycling gradient tile with a glossy shine sweep */
 .brand-name small {
-    font-size: 1.32rem;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    padding: 0.2em 0.5em 0.22em;
+    border-radius: 9px;
+    overflow: hidden;
+    font-size: 1.02rem;
     font-weight: 800;
-    letter-spacing: -0.015em;
-    background: linear-gradient(90deg,
-        #6D4BC4 0%, #BC93D8 30%, #9F7AEA 50%, #BC93D8 70%, #6D4BC4 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: brandShift 5s linear infinite;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(120deg,
+        var(--orange-500), #e85d9c 28%, #8b5cf6 55%, #2e86c1 80%, var(--orange-500));
+    background-size: 350% 350%;
+    animation: difShift 7s ease-in-out infinite;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.brand-name small::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg,
+        transparent 30%, rgba(255, 255, 255, 0.45) 48%,
+        rgba(255, 255, 255, 0.15) 52%, transparent 65%);
+    background-size: 280% 100%;
+    animation: difShine 4.5s ease-in-out infinite;
+}
+
+@keyframes difShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes difShine {
+    0%, 55% { background-position: 130% 0; }
+    100%    { background-position: -150% 0; }
+}
+
+.brand:hover .brand-name small {
+    transform: rotate(-5deg) scale(1.08);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
 }
 
 .brand-name em {
@@ -216,13 +249,6 @@ img { max-width: 100%; display: block; }
 
 .brand:hover .brand-name em { color: var(--orange-600); }
 
-.brand-name.light small {
-    background: linear-gradient(90deg,
-        #BC93D8 0%, #E2D1F5 30%, #CDB4EC 50%, #E2D1F5 70%, #BC93D8 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-}
 .brand-name.light em { color: #fff; }
 
 @keyframes brandShift {
@@ -1315,7 +1341,7 @@ img { max-width: 100%; display: block; }
     .nav-links { gap: 1.05rem; }
     .nav-link { font-size: 0.88rem; }
     .nav-cta { padding: 0.55rem 0.95rem; font-size: 0.82rem; }
-    .brand-name small { font-size: 1.12rem; }
+    .brand-name small { font-size: 0.88rem; }
     .brand-name em { font-size: 1.12rem; }
     .brand-logo { height: 34px; width: 34px; }
 
