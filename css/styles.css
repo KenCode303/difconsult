@@ -353,10 +353,10 @@ img { max-width: 100%; display: block; }
     opacity: 0.8;
 }
 
-.shape-bars {
-    width: 104px;
-    top: 15%;
-    left: 2.5%;
+.shape-stat {
+    width: 150px;
+    top: 14%;
+    left: 2%;
     opacity: 0.9;
     animation: floatY 10s -6s ease-in-out infinite;
 }
@@ -1337,7 +1337,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .hero-dots, .shape-bars { display: none; }
+    .hero-dots, .shape-stat { display: none; }
     .shape-arrow { opacity: 0.35; width: 280px; top: 1%; right: -18%; }
     .shape-ribbon { opacity: 0.45; }
 }
