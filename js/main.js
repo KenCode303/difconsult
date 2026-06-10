@@ -5,7 +5,7 @@
 // Consultation form backend — Cloudflare Worker that emails via Resend from
 // info@difconsult.com. After deploying the Worker, paste its URL here.
 // See CONSULTATION-FORM-SETUP.md.
-const CONSULTATION_ENDPOINT = 'https://difconsult-consultation.<YOUR-SUBDOMAIN>.workers.dev';
+const CONSULTATION_ENDPOINT = 'https://throbbing-pine-de70.tight-bush-2238.workers.dev';
 
 /* --------------------------------------------------------------------------
    Navbar: scrolled state, mobile menu, active link highlighting
