@@ -180,50 +180,41 @@ img { max-width: 100%; display: block; }
     to { transform: rotate(360deg); }
 }
 
-/* Brand wordmark: creative display face with a flowing navy->orange sweep */
+/* Zoho Analytics-style stacked brand lockup: small DIF over bold Consult */
 .brand-name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 0.98rem;
-    letter-spacing: 0.035em;
-    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.02;
     white-space: nowrap;
-    background: linear-gradient(100deg,
-        var(--navy-950) 0%, var(--navy-700) 20%,
-        var(--orange-600) 38%, var(--orange-400) 50%, var(--orange-600) 62%,
-        var(--navy-700) 80%, var(--navy-950) 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: brandShift 6s linear infinite;
-    transition: letter-spacing 0.45s var(--ease), transform 0.45s var(--ease),
-                filter 0.45s var(--ease);
+    font-family: var(--font-display);
 }
-.brand-name em { font-style: normal; }
 
-.brand-name.light {
-    background: linear-gradient(100deg,
-        #ffffff 0%, #dbe4f0 20%,
-        var(--orange-400) 38%, #ffc69a 50%, var(--orange-400) 62%,
-        #dbe4f0 80%, #ffffff 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    font-size: 1.35rem;
+.brand-name small {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--navy-900);
 }
+
+.brand-name em {
+    font-style: normal;
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--navy-950);
+    transition: color 0.3s var(--ease);
+}
+
+.brand:hover .brand-name em { color: var(--orange-600); }
+
+.brand-name.light small { color: rgba(255, 255, 255, 0.8); }
+.brand-name.light em { color: #fff; }
 
 @keyframes brandShift {
     to { background-position: -250% center; }
 }
 
-/* Tactile hover: the wordmark breathes, lifts and warms */
-.brand:hover .brand-name {
-    letter-spacing: 0.09em;
-    transform: translateY(-1.5px);
-    filter: drop-shadow(0 4px 10px rgba(242, 103, 12, 0.28));
-}
 .brand .brand-logo { transition: filter 0.45s var(--ease); }
 .brand:hover .brand-logo {
     filter: drop-shadow(0 4px 16px rgba(242, 103, 12, 0.55));
@@ -395,10 +386,10 @@ img { max-width: 100%; display: block; }
 .hero-shape { position: absolute; pointer-events: none; }
 
 .shape-arrow {
-    width: clamp(560px, 57vw, 820px);
-    top: 3%;
-    right: 18%;
-    opacity: 0.28;
+    width: clamp(440px, 46vw, 660px);
+    bottom: -9%;
+    right: -1%;
+    opacity: 0.5;
     animation: floatY 12s -3s ease-in-out infinite;
 }
 
@@ -1329,8 +1320,9 @@ img { max-width: 100%; display: block; }
     .nav-links { gap: 1.05rem; }
     .nav-link { font-size: 0.88rem; }
     .nav-cta { padding: 0.55rem 0.95rem; font-size: 0.82rem; }
-    .brand-name { font-size: 1rem; }
-    .brand-logo { height: 38px; width: 38px; }
+    .brand-name small { font-size: 0.66rem; }
+    .brand-name em { font-size: 1.12rem; }
+    .brand-logo { height: 34px; width: 34px; }
 
     .hero-inner { grid-template-columns: 1fr; gap: 4rem; }
     .hero { padding-top: 8.5rem; }
@@ -1338,7 +1330,7 @@ img { max-width: 100%; display: block; }
     .hero-sub { margin-inline: auto; }
     .hero-actions { justify-content: center; }
     .hero-visual { max-width: 640px; margin-inline: auto; width: 100%; }
-    .shape-arrow { right: -14%; opacity: 0.22; }
+    .shape-arrow { right: -14%; opacity: 0.35; }
 
     .highlights-grid { grid-template-columns: 1fr; }
     .stats-band { grid-template-columns: repeat(2, 1fr); gap: 1rem 0; }
@@ -1397,5 +1389,5 @@ img { max-width: 100%; display: block; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
     .hero-dots { display: none; }
-    .shape-arrow { opacity: 0.18; width: 300px; top: 1%; right: -16%; }
+    .shape-arrow { opacity: 0.30; width: 300px; bottom: -3%; right: -16%; }
 }
