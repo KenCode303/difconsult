@@ -601,10 +601,6 @@ img { max-width: 100%; display: block; }
 }
 .photo-frame .hero-media-fallback { display: none; }
 
-@media (max-width: 768px) {
-    .photo-frame .hero-media { display: none; }
-    .photo-frame .hero-media-fallback { display: block; }
-}
 @media (prefers-reduced-motion: reduce) {
     .photo-frame .hero-media { display: none; }
     .photo-frame .hero-media-fallback { display: block; }
