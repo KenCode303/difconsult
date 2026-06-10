@@ -192,34 +192,37 @@ img { max-width: 100%; display: block; }
     font-family: var(--font-display);
 }
 
-/* Colour-shifting DIF CONSULT: navy and orange flow across the wordmark */
+/* Colour-shifting but solid: DIF stays in navy tones, CONSULT in orange tones */
 .brand-row {
     display: flex;
     align-items: baseline;
     gap: 0.42rem;
-    background: linear-gradient(100deg,
-        var(--navy-950) 0%, var(--navy-700) 20%,
-        var(--orange-600) 38%, var(--orange-400) 50%, var(--orange-600) 62%,
-        var(--navy-700) 80%, var(--navy-950) 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: brandShift 6s linear infinite;
 }
 
-.brand-row small {
-    font-size: 1.28rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-}
-
+.brand-row small,
 .brand-row em {
     font-style: normal;
     font-size: 1.28rem;
     font-weight: 800;
     letter-spacing: 0.05em;
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: brandShift 5s linear infinite;
+}
+
+.brand-row small {
+    background-image: linear-gradient(90deg,
+        var(--navy-950) 0%, var(--navy-700) 35%, #2e4a77 50%,
+        var(--navy-700) 65%, var(--navy-950) 100%);
+}
+
+.brand-row em {
+    background-image: linear-gradient(90deg,
+        var(--orange-600) 0%, var(--orange-500) 35%, var(--orange-400) 50%,
+        var(--orange-500) 65%, var(--orange-600) 100%);
 }
 
 .brand-tag {
@@ -230,14 +233,13 @@ img { max-width: 100%; display: block; }
     color: var(--navy-700);
 }
 
-.brand-name.light .brand-row {
-    background: linear-gradient(100deg,
-        #ffffff 0%, #dbe4f0 20%,
-        var(--orange-400) 38%, #ffc69a 50%, var(--orange-400) 62%,
-        #dbe4f0 80%, #ffffff 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
+.brand-name.light .brand-row small {
+    background-image: linear-gradient(90deg,
+        #ffffff 0%, #dbe4f0 35%, #c4d3e8 50%, #dbe4f0 65%, #ffffff 100%);
+}
+.brand-name.light .brand-row em {
+    background-image: linear-gradient(90deg,
+        var(--orange-400) 0%, #ffa468 35%, #ffc69a 50%, #ffa468 65%, var(--orange-400) 100%);
 }
 .brand-name.light .brand-tag { color: rgba(255, 255, 255, 0.65); }
 
@@ -1412,7 +1414,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .shape-arrow { opacity: 0.26; width: 215px; top: 19%; bottom: auto; right: -4%; left: auto; }
+    .shape-arrow { opacity: 0.26; width: 215px; top: 13%; bottom: auto; right: 2%; left: auto; }
 
     .brand-logo { height: 42px; width: 42px; }
     .brand-row small, .brand-row em { font-size: 0.96rem; }
