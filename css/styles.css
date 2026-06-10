@@ -194,7 +194,14 @@ img { max-width: 100%; display: block; }
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.18em;
-    color: var(--navy-900);
+    background: linear-gradient(90deg,
+        #6D4BC4 0%, #BC93D8 30%, #9F7AEA 50%, #BC93D8 70%, #6D4BC4 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: brandShift 5s linear infinite;
 }
 
 .brand-name em {
@@ -208,7 +215,13 @@ img { max-width: 100%; display: block; }
 
 .brand:hover .brand-name em { color: var(--orange-600); }
 
-.brand-name.light small { color: rgba(255, 255, 255, 0.8); }
+.brand-name.light small {
+    background: linear-gradient(90deg,
+        #BC93D8 0%, #E2D1F5 30%, #CDB4EC 50%, #E2D1F5 70%, #BC93D8 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
 .brand-name.light em { color: #fff; }
 
 @keyframes brandShift {
@@ -223,7 +236,7 @@ img { max-width: 100%; display: block; }
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.7rem;
+    gap: 2.5rem;
 }
 
 .nav-link {
@@ -388,7 +401,7 @@ img { max-width: 100%; display: block; }
 .shape-arrow {
     width: clamp(440px, 46vw, 660px);
     bottom: -9%;
-    right: -1%;
+    right: 6%;
     opacity: 0.5;
     animation: floatY 12s -3s ease-in-out infinite;
 }
