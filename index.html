@@ -13,7 +13,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -37,7 +37,7 @@
                 <a href="#process" class="nav-link">Our Process</a>
                 <a href="#contact" class="nav-link">Contact</a>
                 <button class="btn btn-primary nav-cta" onclick="openConsultationModal()">
-                    Get a Consultation
+                    Get a Consultation <i class="fas fa-arrow-right"></i>
                 </button>
             </nav>
 
@@ -50,24 +50,23 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
         <div class="hero-bg" aria-hidden="true">
-            <div class="hero-grid"></div>
-            <div class="hero-glow hero-glow-1"></div>
-            <div class="hero-glow hero-glow-2"></div>
+            <div class="hero-dots hero-dots-1"></div>
+            <div class="hero-dots hero-dots-2"></div>
+            <div class="hero-ring"></div>
+            <div class="hero-blob"></div>
         </div>
 
         <div class="container hero-inner">
             <div class="hero-copy">
-                <span class="eyebrow eyebrow-dark reveal">
-                    <i class="fas fa-chart-line"></i> Research &middot; Data &middot; Strategy
-                </span>
+                <span class="eyebrow reveal">Research &middot; Data &middot; Strategy</span>
                 <h1 class="hero-title reveal">
                     Insights.<br>
                     Strategy.<br>
-                    <span class="accent">Impact.</span>
+                    <span class="accent">Growth.</span>
                 </h1>
                 <p class="hero-sub reveal">
-                    Data-driven solutions for smarter decisions and growth.
-                    We turn your data into strategies that create measurable results.
+                    Research solutions that power data-driven decisions,
+                    smarter strategies, and measurable impact.
                 </p>
                 <div class="hero-actions reveal">
                     <button class="btn btn-primary btn-lg" onclick="openConsultationModal()">
@@ -77,61 +76,193 @@
                         Explore Services
                     </a>
                 </div>
-                <div class="hero-tagline reveal">
-                    <span class="tagline-chip">YOUR DATA.</span>
-                    <span class="tagline-chip">OUR EXPERTISE.</span>
-                    <span class="tagline-chip accent-chip">REAL RESULTS.</span>
+                <div class="trusted reveal">
+                    <p>Trusted by ambitious companies worldwide</p>
+                    <div class="trusted-logos">
+                        <span>NORDIQ</span>
+                        <span>Astralis</span>
+                        <span>VERTEXLAB</span>
+                        <span>Kairos&amp;Co</span>
+                        <span>MERIDIAN</span>
+                    </div>
                 </div>
             </div>
 
             <div class="hero-visual reveal" aria-hidden="true">
-                <div class="dash-card">
-                    <div class="dash-head">
-                        <span class="dash-dot"></span>
-                        <span class="dash-dot"></span>
-                        <span class="dash-dot"></span>
-                        <span class="dash-title">Executive Scoreboard</span>
-                    </div>
-                    <div class="dash-body">
-                        <div class="dash-kpis">
+                <div class="dash-wrap">
+                    <aside class="dash-side">
+                        <img src="assets/logo.svg" alt="" class="dash-logo">
+                        <span class="side-ico"><i class="fa-solid fa-table-cells-large"></i></span>
+                        <span class="side-ico active"><i class="fa-solid fa-chart-line"></i></span>
+                        <span class="side-ico"><i class="fa-solid fa-chart-pie"></i></span>
+                        <span class="side-ico"><i class="fa-solid fa-layer-group"></i></span>
+                        <span class="side-ico"><i class="fa-solid fa-user"></i></span>
+                        <span class="side-ico side-gear"><i class="fa-solid fa-gear"></i></span>
+                    </aside>
+
+                    <div class="dash-main">
+                        <div class="dash-top">
+                            <h3>Executive Overview</h3>
+                            <span class="dash-select">This Quarter <i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+
+                        <div class="kpi-row">
                             <div class="kpi">
-                                <span class="kpi-label">Growth</span>
-                                <span class="kpi-value" data-count="87" data-suffix="%">0%</span>
+                                <span class="kpi-label">Revenue Growth</span>
+                                <span class="kpi-value accent" data-count="42" data-prefix="+" data-suffix="%">+0%</span>
+                                <span class="kpi-foot">vs last quarter</span>
                             </div>
                             <div class="kpi">
-                                <span class="kpi-label">Accuracy</span>
-                                <span class="kpi-value" data-count="99" data-suffix="%">0%</span>
+                                <span class="kpi-label">Accuracy Rate</span>
+                                <span class="kpi-value" data-count="98" data-suffix="%">0%</span>
+                                <span class="kpi-foot">Data Reliability</span>
                             </div>
                             <div class="kpi">
-                                <span class="kpi-label">Insights</span>
-                                <span class="kpi-value" data-count="360" data-suffix="°">0°</span>
+                                <span class="kpi-label">ROI Impact</span>
+                                <span class="kpi-value">4.6x</span>
+                                <span class="kpi-foot">vs investment</span>
+                            </div>
+                            <div class="kpi">
+                                <span class="kpi-label">Decisions Supported</span>
+                                <span class="kpi-value" data-count="128">0</span>
+                                <span class="kpi-foot">This Quarter</span>
                             </div>
                         </div>
-                        <div class="dash-chart">
-                            <div class="bar" style="--h: 42%"></div>
-                            <div class="bar" style="--h: 64%"></div>
-                            <div class="bar" style="--h: 50%"></div>
-                            <div class="bar bar-accent" style="--h: 82%"></div>
-                            <div class="bar" style="--h: 58%"></div>
-                            <div class="bar bar-accent" style="--h: 94%"></div>
-                            <div class="bar" style="--h: 70%"></div>
+
+                        <div class="dash-panels">
+                            <div class="panel trend-panel">
+                                <div class="panel-head">
+                                    <h4>Performance Trend</h4>
+                                    <span class="dash-select sm">Monthly <i class="fa-solid fa-chevron-down"></i></span>
+                                </div>
+                                <div class="legend">
+                                    <span class="legend-item"><span class="dot dot-orange"></span>Revenue</span>
+                                    <span class="legend-item"><span class="dash-line-blue"></span>Benchmark</span>
+                                </div>
+                                <svg class="trend-svg" viewBox="0 0 320 110" preserveAspectRatio="none">
+                                    <path class="bench-path" d="M4,84 C30,80 50,60 80,64 C110,68 130,48 160,52 C190,56 210,34 240,40 C270,46 296,26 316,22" fill="none"/>
+                                    <path class="rev-path" d="M4,96 C25,88 45,68 70,74 C95,80 115,50 140,56 C165,62 185,36 210,44 C235,52 255,22 280,30 C298,35 308,16 316,12" fill="none"/>
+                                </svg>
+                                <div class="months">
+                                    <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                                </div>
+                            </div>
+
+                            <div class="panel-col">
+                                <div class="panel donut-panel">
+                                    <h4>Insights by Category</h4>
+                                    <div class="donut-row">
+                                        <div class="donut">
+                                            <div class="donut-center">
+                                                <strong>360&deg;</strong>
+                                                <span>Insights</span>
+                                            </div>
+                                        </div>
+                                        <ul class="donut-legend">
+                                            <li><span class="dot" style="--c: var(--orange-500)"></span>Market <em>40%</em></li>
+                                            <li><span class="dot" style="--c: #2e4a77"></span>Customer <em>30%</em></li>
+                                            <li><span class="dot" style="--c: #6b8cba"></span>Operations <em>20%</em></li>
+                                            <li><span class="dot" style="--c: #b9cbe2"></span>Finance <em>10%</em></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="opp-card">
+                                    <div class="opp-info">
+                                        <span class="opp-label">Top Opportunity</span>
+                                        <strong class="opp-title">Market Expansion</strong>
+                                        <span class="opp-value">$2.4M</span>
+                                        <span class="opp-foot">Potential Impact</span>
+                                    </div>
+                                    <div class="opp-bars">
+                                        <i style="--h: 28%"></i><i style="--h: 40%"></i><i style="--h: 34%"></i>
+                                        <i style="--h: 52%"></i><i style="--h: 64%"></i><i style="--h: 58%"></i>
+                                        <i style="--h: 78%"></i><i style="--h: 92%"></i>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <svg class="dash-line" viewBox="0 0 300 60" preserveAspectRatio="none">
-                            <path class="line-path" d="M0,50 C40,42 60,20 95,26 C130,32 150,44 185,30 C220,16 250,18 300,6"
-                                  fill="none" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
                     </div>
                 </div>
-                <div class="float-chip chip-a"><i class="fas fa-magnifying-glass-chart"></i> Research</div>
-                <div class="float-chip chip-b"><i class="fas fa-brain"></i> Analytics</div>
-                <div class="float-chip chip-c"><i class="fas fa-bullseye"></i> Strategy</div>
+
+                <div class="float-card">
+                    <div class="float-ico"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="float-info">
+                        <span class="float-title">Strategy Impact</span>
+                        <strong class="float-value">+27%</strong>
+                        <span class="float-foot">vs previous quarter</span>
+                    </div>
+                    <svg class="spark" viewBox="0 0 60 26" preserveAspectRatio="none">
+                        <path d="M2,22 C12,20 18,10 28,13 C38,16 46,4 58,7" fill="none"/>
+                    </svg>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="hero-wave" aria-hidden="true">
-            <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-                <path d="M0,60 C240,90 480,10 720,35 C960,60 1200,80 1440,40 L1440,90 L0,90 Z" fill="#f7f9fc"/>
-            </svg>
+    <!-- ============ HIGHLIGHTS ============ -->
+    <section class="highlights">
+        <div class="container highlights-grid">
+            <article class="highlight-card reveal">
+                <div class="highlight-icon"><i class="fa-solid fa-chart-simple"></i></div>
+                <div>
+                    <h3>Research &amp; Analytics</h3>
+                    <p>Deep research and advanced analytics to uncover opportunities and mitigate risk.</p>
+                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="highlight-card reveal">
+                <div class="highlight-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div>
+                    <h3>Strategy &amp; Advisory</h3>
+                    <p>Data-driven strategies tailored to your goals and market realities.</p>
+                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="highlight-card reveal">
+                <div class="highlight-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <div>
+                    <h3>Implementation &amp; Impact</h3>
+                    <p>We turn strategy into action and track results that drive real growth.</p>
+                    <a href="#services" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ STATS BAND ============ -->
+    <section class="stats-wrap">
+        <div class="container">
+            <div class="stats-band reveal">
+                <div class="stat">
+                    <span class="stat-ico"><i class="fa-solid fa-users"></i></span>
+                    <div>
+                        <strong>250+</strong>
+                        <span>Clients Served</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-ico"><i class="fa-solid fa-earth-africa"></i></span>
+                    <div>
+                        <strong>35+</strong>
+                        <span>Countries Reached</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-ico"><i class="fa-solid fa-database"></i></span>
+                    <div>
+                        <strong>12.6M+</strong>
+                        <span>Data Points Analyzed</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <span class="stat-ico"><i class="fa-solid fa-bullseye"></i></span>
+                    <div>
+                        <strong>4.6x</strong>
+                        <span>Average ROI Delivered</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -139,7 +270,7 @@
     <section class="section services" id="services">
         <div class="container">
             <div class="section-head reveal">
-                <span class="eyebrow eyebrow-dark"><i class="fas fa-layer-group"></i> What we do</span>
+                <span class="eyebrow"><i class="fas fa-layer-group"></i> What we do</span>
                 <h2 class="section-title">Our <span class="accent">Services</span></h2>
                 <p class="section-sub">
                     End-to-end research and data expertise — from collection and analysis
@@ -242,7 +373,7 @@
     <section class="section process" id="process">
         <div class="container">
             <div class="section-head reveal">
-                <span class="eyebrow eyebrow-dark"><i class="fas fa-route"></i> How we work</span>
+                <span class="eyebrow"><i class="fas fa-route"></i> How we work</span>
                 <h2 class="section-title">From raw data to <span class="accent">real results</span></h2>
                 <p class="section-sub">A clear, collaborative process at every step.</p>
             </div>
@@ -289,7 +420,7 @@
     <section class="section contact" id="contact">
         <div class="container contact-grid">
             <div class="contact-copy reveal">
-                <span class="eyebrow eyebrow-dark"><i class="fas fa-comments"></i> Contact us</span>
+                <span class="eyebrow"><i class="fas fa-comments"></i> Contact us</span>
                 <h2 class="section-title">Let's <span class="accent">talk</span></h2>
                 <p class="section-sub">
                     Have a project, dataset or research question in mind?

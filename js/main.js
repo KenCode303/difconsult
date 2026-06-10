@@ -88,6 +88,7 @@ if (noAnim) {
 
 function animateCounter(el) {
     const target = parseInt(el.dataset.count, 10);
+    const prefix = el.dataset.prefix || '';
     const suffix = el.dataset.suffix || '';
     const duration = 1600;
     const start = performance.now();
@@ -95,7 +96,7 @@ function animateCounter(el) {
     function tick(now) {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(target * eased) + suffix;
+        el.textContent = prefix + Math.round(target * eased) + suffix;
         if (progress < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -114,7 +115,7 @@ const counterObserver = new IntersectionObserver(
 );
 document.querySelectorAll('.kpi-value[data-count]').forEach((el) => {
     if (noAnim) {
-        el.textContent = el.dataset.count + (el.dataset.suffix || '');
+        el.textContent = (el.dataset.prefix || '') + el.dataset.count + (el.dataset.suffix || '');
     } else {
         counterObserver.observe(el);
     }
