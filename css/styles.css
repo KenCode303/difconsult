@@ -417,6 +417,8 @@ img { max-width: 100%; display: block; }
     animation: floatY 12s -3s ease-in-out infinite;
 }
 
+.shape-arrow-m { display: none; }
+
 
 
 .hero-blob {
@@ -1414,15 +1416,16 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    /* climbs the right edge beside the headline: bigger, steeper, clear of text */
-    .shape-arrow {
-        opacity: 0.40;
-        width: 160px;
-        top: 12%;
-        bottom: auto;
-        right: -4%;
-        left: auto;
-        rotate: -26deg;
+    /* tall zigzag climbs the full right margin beside the headline */
+    .shape-arrow { display: none; }
+
+    .shape-arrow-m {
+        display: block;
+        width: 94px;
+        top: 5%;
+        right: 1%;
+        opacity: 0.42;
+        animation: floatY 12s -3s ease-in-out infinite;
     }
 
     .brand-logo { height: 42px; width: 42px; }
