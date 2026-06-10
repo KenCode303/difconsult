@@ -321,16 +321,45 @@ img { max-width: 100%; display: block; }
 .hero-dots-1 { top: 90px; right: 4%; }
 .hero-dots-2 { bottom: 60px; left: 38%; opacity: 0.6; }
 
-.hero-ring {
+/* Fine Zoho-style grid, fading toward the edges */
+.hero-grid {
     position: absolute;
-    top: 60px; right: 26%;
-    width: 340px; height: 340px;
-    border: 2px dashed rgba(242, 103, 12, 0.28);
-    border-radius: 50%;
-    animation: spin 50s linear infinite;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(27, 51, 88, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 51, 88, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 25%, transparent 78%);
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Thick pastel shapes, Zoho Analytics style */
+.hero-shape { position: absolute; pointer-events: none; }
+
+.shape-arrow {
+    width: clamp(320px, 36vw, 540px);
+    top: -7%;
+    right: 1%;
+    opacity: 0.7;
+    animation: floatY 12s -3s ease-in-out infinite;
+}
+
+.shape-ribbon {
+    width: clamp(320px, 44vw, 640px);
+    bottom: -10%;
+    left: -9%;
+    opacity: 0.8;
+}
+
+.shape-bars {
+    width: 104px;
+    top: 15%;
+    left: 2.5%;
+    opacity: 0.9;
+    animation: floatY 10s -6s ease-in-out infinite;
+}
 
 .hero-blob {
     position: absolute;
@@ -1252,7 +1281,7 @@ img { max-width: 100%; display: block; }
     .hero-sub { margin-inline: auto; }
     .hero-actions { justify-content: center; }
     .hero-visual { max-width: 640px; margin-inline: auto; width: 100%; }
-    .hero-ring { right: 6%; }
+    .shape-arrow { right: -14%; opacity: 0.45; }
 
     .highlights-grid { grid-template-columns: 1fr; }
     .stats-band { grid-template-columns: repeat(2, 1fr); gap: 1rem 0; }
@@ -1308,5 +1337,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .hero-ring, .hero-dots { display: none; }
+    .hero-dots, .shape-bars { display: none; }
+    .shape-arrow { opacity: 0.35; width: 280px; top: 1%; right: -18%; }
+    .shape-ribbon { opacity: 0.45; }
 }
