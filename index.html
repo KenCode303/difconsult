@@ -21,7 +21,7 @@
     <!-- Cloudflare Turnstile (anti-bot for the consultation form) -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-    <link rel="stylesheet" href="css/styles.css?v=20260610zc">
+    <link rel="stylesheet" href="css/styles.css?v=20260610zd">
 </head>
 <body>
 
@@ -308,7 +308,16 @@
                 <p class="section-sub">A clear, collaborative process at every step.</p>
             </div>
 
-            <div class="steps">
+            <div class="process-grid">
+                <div class="process-media reveal">
+                    <figure class="photo-frame">
+                        <video class="hero-media" autoplay muted loop playsinline preload="none" poster="assets/gifconsult-process-poster.jpg">
+                            <source src="assets/gifconsult-process.mp4" type="video/mp4">
+                        </video>
+                        <img class="hero-media-fallback" src="assets/gifconsult-process-poster.jpg" alt="DIF Consult turning data into measurable results">
+                    </figure>
+                </div>
+                <div class="steps">
                 <div class="step reveal">
                     <span class="step-num">01</span>
                     <h3>Discover</h3>
@@ -329,6 +338,7 @@
                     <h3>Deliver</h3>
                     <p>We deliver results you can measure — and stay with you as you grow.</p>
                 </div>
+            </div>
             </div>
         </div>
     </section>

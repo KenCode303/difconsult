@@ -684,7 +684,7 @@ img { max-width: 100%; display: block; }
 
 .spark { width: 56px; height: 26px; }
 .spark path {
-    stroke: #22a06b;
+    stroke: #CDB4EC; /* brand pastel purple, same as the hero arrow */
     stroke-width: 2.5;
     stroke-linecap: round;
 }
@@ -1088,6 +1088,31 @@ img { max-width: 100%; display: block; }
    Process
    ========================================================================== */
 
+/* Process showcase: feathered clip beside the 01-04 steps */
+.process-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 2.6rem;
+    align-items: center;
+}
+.process-media { width: 100%; }
+/* Process clip keeps a defined frame (border + shadow), unlike the feathered hero */
+.process-media .photo-frame {
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    -webkit-mask-image: none;
+            mask-image: none;
+}
+.process-grid .steps { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 900px) {
+    .process-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (max-width: 560px) {
+    .process-grid .steps { grid-template-columns: 1fr; }
+}
+
 .steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1262,7 +1287,7 @@ img { max-width: 100%; display: block; }
 .contact-float .float-title { color: #fff; }
 .contact-float .float-value { color: var(--orange-400); }
 .contact-float .float-foot { color: rgba(255, 255, 255, 0.6); }
-.contact-float .spark path { stroke: #4ade80; }
+.contact-float .spark path { stroke: #CDB4EC; }
 
 /* ==========================================================================
    Footer
