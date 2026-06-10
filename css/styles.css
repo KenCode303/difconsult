@@ -192,17 +192,27 @@ img { max-width: 100%; display: block; }
     font-family: var(--font-display);
 }
 
+/* Colour-shifting DIF CONSULT: navy and orange flow across the wordmark */
 .brand-row {
     display: flex;
     align-items: baseline;
     gap: 0.42rem;
+    background: linear-gradient(100deg,
+        var(--navy-950) 0%, var(--navy-700) 20%,
+        var(--orange-600) 38%, var(--orange-400) 50%, var(--orange-600) 62%,
+        var(--navy-700) 80%, var(--navy-950) 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: brandShift 6s linear infinite;
 }
 
 .brand-row small {
     font-size: 1.28rem;
     font-weight: 800;
     letter-spacing: 0.05em;
-    color: var(--navy-950);
 }
 
 .brand-row em {
@@ -210,11 +220,7 @@ img { max-width: 100%; display: block; }
     font-size: 1.28rem;
     font-weight: 800;
     letter-spacing: 0.05em;
-    color: var(--orange-500);
-    transition: color 0.3s var(--ease);
 }
-
-.brand:hover .brand-row em { color: var(--orange-600); }
 
 .brand-tag {
     font-size: 0.6rem;
@@ -224,8 +230,15 @@ img { max-width: 100%; display: block; }
     color: var(--navy-700);
 }
 
-.brand-name.light .brand-row small { color: #fff; }
-.brand-name.light .brand-row em { color: var(--orange-400); }
+.brand-name.light .brand-row {
+    background: linear-gradient(100deg,
+        #ffffff 0%, #dbe4f0 20%,
+        var(--orange-400) 38%, #ffc69a 50%, var(--orange-400) 62%,
+        #dbe4f0 80%, #ffffff 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
 .brand-name.light .brand-tag { color: rgba(255, 255, 255, 0.65); }
 
 @keyframes brandShift {
@@ -1399,7 +1412,7 @@ img { max-width: 100%; display: block; }
     .stats-band { grid-template-columns: 1fr; }
     .stat { justify-content: flex-start; }
     .stat + .stat { border-left: none; border-top: 1px solid var(--line); padding-top: 1.2rem; }
-    .shape-arrow { opacity: 0.28; width: 240px; top: 7%; bottom: auto; right: -10%; left: auto; }
+    .shape-arrow { opacity: 0.26; width: 215px; top: 19%; bottom: auto; right: -4%; left: auto; }
 
     .brand-logo { height: 42px; width: 42px; }
     .brand-row small, .brand-row em { font-size: 0.96rem; }
