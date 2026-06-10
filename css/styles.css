@@ -142,16 +142,16 @@ img { max-width: 100%; display: block; }
     inset: 0 0 auto 0;
     z-index: 100;
     padding: 0.9rem 0;
-    background: rgba(14, 28, 51, 0.58);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(14, 28, 51, 0.44);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), padding 0.35s var(--ease);
 }
 
 .navbar.scrolled {
-    background: rgba(8, 17, 32, 0.86);
-    box-shadow: 0 6px 24px rgba(8, 17, 32, 0.35);
+    background: rgba(8, 17, 32, 0.62);
+    box-shadow: 0 6px 24px rgba(8, 17, 32, 0.30);
     padding: 0.55rem 0;
 }
 
@@ -212,6 +212,11 @@ img { max-width: 100%; display: block; }
     background-clip: text;
 }
 
+.navbar .brand-name {
+    filter: drop-shadow(0 1px 2px rgba(8, 17, 32, 0.6))
+            drop-shadow(0 2px 10px rgba(8, 17, 32, 0.35));
+}
+
 @keyframes brandShift {
     to { background-position: -250% center; }
 }
@@ -234,13 +239,14 @@ img { max-width: 100%; display: block; }
 }
 
 .nav-link {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.82);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.94rem;
     position: relative;
     padding: 0.25rem 0;
     transition: color 0.25s;
+    text-shadow: 0 1px 10px rgba(8, 17, 32, 0.55);
 }
 
 .nav-link::after {
