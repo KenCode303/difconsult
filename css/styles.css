@@ -178,48 +178,50 @@ img { max-width: 100%; display: block; }
     to { transform: rotate(360deg); }
 }
 
-/* Brand wordmark: DIF sweeps navy shades, CONSULT sweeps orange shades */
+/* Brand wordmark: creative display face with a flowing navy->orange sweep */
 .brand-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
     font-size: 1.5rem;
-    letter-spacing: 0.06em;
-    background: linear-gradient(90deg,
-        var(--navy-950) 0%, var(--navy-700) 25%,
-        #34568c 50%,
-        var(--navy-700) 75%, var(--navy-950) 100%);
-    background-size: 220% auto;
+    letter-spacing: 0.035em;
+    background: linear-gradient(100deg,
+        var(--navy-950) 0%, var(--navy-700) 20%,
+        var(--orange-600) 38%, var(--orange-400) 50%, var(--orange-600) 62%,
+        var(--navy-700) 80%, var(--navy-950) 100%);
+    background-size: 250% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: brandShift 5s linear infinite;
+    animation: brandShift 6s linear infinite;
+    transition: letter-spacing 0.45s var(--ease), transform 0.45s var(--ease),
+                filter 0.45s var(--ease);
 }
-
-.brand-name em {
-    font-style: normal;
-    background: linear-gradient(90deg,
-        var(--orange-600) 0%, var(--orange-500) 25%,
-        var(--orange-400) 50%,
-        var(--orange-500) 75%, var(--orange-600) 100%);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: brandShift 5s linear infinite;
-}
+.brand-name em { font-style: normal; }
 
 .brand-name.light {
-    background: linear-gradient(90deg,
-        #eef3fa 0%, #c4d3e8 25%,
-        #ffffff 50%,
-        #c4d3e8 75%, #eef3fa 100%);
-    background-size: 220% auto;
+    background: linear-gradient(100deg,
+        #ffffff 0%, #dbe4f0 20%,
+        var(--orange-400) 38%, #ffc69a 50%, var(--orange-400) 62%,
+        #dbe4f0 80%, #ffffff 100%);
+    background-size: 250% auto;
     -webkit-background-clip: text;
     background-clip: text;
 }
 
 @keyframes brandShift {
-    to { background-position: -220% center; }
+    to { background-position: -250% center; }
+}
+
+/* Tactile hover: the wordmark breathes, lifts and warms */
+.brand:hover .brand-name {
+    letter-spacing: 0.09em;
+    transform: translateY(-1.5px);
+    filter: drop-shadow(0 4px 10px rgba(242, 103, 12, 0.28));
+}
+.brand .brand-logo { transition: filter 0.45s var(--ease); }
+.brand:hover .brand-logo {
+    filter: drop-shadow(0 4px 16px rgba(242, 103, 12, 0.55));
 }
 
 .nav-links {
