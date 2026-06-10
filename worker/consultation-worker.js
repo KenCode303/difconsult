@@ -47,46 +47,73 @@ function esc(s) {
 }
 
 const LOGO_URL = "https://difconsult.com/assets/logo.png";
+const ORANGE = "#e25a08";
+const NAVY = "#0e1c33";
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
-// Branded, table-based shell (inline styles for email-client compatibility).
-// Navy + signal-orange palette to match difconsult.com.
-function emailShell(inner) {
-  return `<div style="margin:0;padding:0;background:#f7f9fc;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f9fc;padding:24px 12px;">
-    <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #e4eaf3;border-radius:16px;overflow:hidden;font-family:'Helvetica Neue',Arial,sans-serif;">
-        <tr><td style="padding:22px 32px;border-bottom:3px solid #f2670c;">
-          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-            <td style="vertical-align:middle;padding-right:12px;">
-              <img src="${LOGO_URL}" width="42" height="42" alt="DIF Consult" style="display:block;border:0;border-radius:8px;">
-            </td>
-            <td style="vertical-align:middle;">
-              <div style="font-size:18px;font-weight:800;color:#0e1c33;letter-spacing:0.5px;">DIF<span style="color:#f2670c;">CONSULT</span></div>
-              <div style="font-size:11px;color:#5b6b84;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;">Insights &middot; Strategy &middot; Impact</div>
-            </td>
+// Modern transactional shell: airy white layout, hairline rules, logo lockup,
+// quiet footer. Brand colour is used only as an accent.
+function renderEmail(preheader, inner) {
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"></head>
+<body style="margin:0;padding:0;background:#f4f6fa;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#f4f6fa;opacity:0;">${esc(preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6fa;">
+    <tr><td align="center" style="padding:34px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e9edf4;border-radius:20px;overflow:hidden;font-family:${FONT};">
+        <tr><td style="padding:32px 40px 20px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="vertical-align:middle;padding-right:11px;"><img src="${LOGO_URL}" width="34" height="34" alt="" style="display:block;border:0;"></td>
+            <td style="vertical-align:middle;font-size:17px;font-weight:800;letter-spacing:0.3px;color:${NAVY};">DIF<span style="color:${ORANGE};">CONSULT</span></td>
           </tr></table>
         </td></tr>
-        <tr><td style="padding:32px;color:#16233b;font-size:15px;line-height:1.65;">
-          ${inner}
-        </td></tr>
-        <tr><td style="background:#0e1c33;padding:20px 32px;">
-          <div style="color:#ffffff;font-size:13px;font-weight:700;">DIF Consult</div>
-          <div style="color:#9fb0c9;font-size:12px;margin-top:5px;line-height:1.6;">
-            Accra, Ghana<br>
-            <a href="https://difconsult.com" style="color:#ff8a3d;text-decoration:none;">difconsult.com</a>
+        <tr><td style="padding:0 40px;"><div style="height:1px;background:#eaeef4;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+        <tr><td style="padding:30px 40px 34px;">${inner}</td></tr>
+        <tr><td style="padding:0 40px;"><div style="height:1px;background:#eaeef4;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+        <tr><td style="padding:22px 40px 30px;">
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.3px;color:${NAVY};">DIF<span style="color:${ORANGE};">CONSULT</span></div>
+          <div style="margin-top:7px;font-size:12px;line-height:1.7;color:#8a97a8;">
+            Insights &middot; Strategy &middot; Impact &nbsp;&bull;&nbsp; Accra, Ghana<br>
+            <a href="https://difconsult.com" style="color:#5b6b84;text-decoration:none;">difconsult.com</a>
             &nbsp;&middot;&nbsp;
-            <a href="mailto:info@difconsult.com" style="color:#ff8a3d;text-decoration:none;">info@difconsult.com</a>
+            <a href="mailto:info@difconsult.com" style="color:#5b6b84;text-decoration:none;">info@difconsult.com</a>
           </div>
         </td></tr>
       </table>
     </td></tr>
   </table>
-</div>`;
+</body></html>`;
 }
 
-// Shared styling snippets for body content.
-const LABEL = 'style="margin:18px 0 6px;color:#5b6b84;font-size:12px;text-transform:uppercase;letter-spacing:0.6px;"';
-const MSGBOX = 'style="white-space:pre-wrap;background:#f7f9fc;border:1px solid #e4eaf3;padding:14px 16px;border-radius:10px;margin:0;color:#16233b;"';
+// --- content building blocks ---
+function eyebrow(t) {
+  return `<div style="font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:${ORANGE};margin:0 0 13px;">${esc(t)}</div>`;
+}
+function headline(html) {
+  return `<h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-0.5px;color:${NAVY};">${html}</h1>`;
+}
+function para(html) {
+  return `<p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#3a4757;">${html}</p>`;
+}
+function quote(text) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 0;"><tr>
+    <td style="padding:15px 18px;background:#f7f9fc;border-left:3px solid ${ORANGE};border-radius:0 10px 10px 0;font-size:15px;line-height:1.65;color:#3a4757;white-space:pre-wrap;">${esc(text)}</td>
+  </tr></table>`;
+}
+function button(href, label) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 4px;"><tr>
+    <td style="border-radius:12px;background:${ORANGE};background:linear-gradient(135deg,#f2670c,#e25a08);">
+      <a href="${href}" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:12px;">${label}</a>
+    </td></tr></table>`;
+}
+const SECTION_LABEL = 'style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a97a8;margin:24px 0 10px;"';
+function detailRow(label, valueHtml, last) {
+  const b = last ? "" : "border-bottom:1px solid #eef1f6;";
+  return `<tr>
+    <td style="padding:11px 0;${b}font-size:13px;color:#8a97a8;width:84px;vertical-align:top;">${esc(label)}</td>
+    <td style="padding:11px 0;${b}font-size:15px;color:#16233b;font-weight:600;vertical-align:top;">${valueHtml}</td>
+  </tr>`;
+}
 
 async function sendViaResend(apiKey, payload) {
   const res = await fetch("https://api.resend.com/emails", {
@@ -176,17 +203,18 @@ export default {
         to: [TO_INBOX],
         reply_to: email,
         subject: `New consultation request: ${subject || "(no subject)"}`,
-        html: emailShell(`
-          <h1 style="margin:0 0 18px;font-size:21px;color:#0e1c33;font-weight:800;">New consultation request</h1>
-          <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px;width:100%;">
-            <tr><td style="padding:5px 16px 5px 0;color:#5b6b84;white-space:nowrap;">Name</td><td style="color:#16233b;font-weight:600;">${esc(fullName)}</td></tr>
-            <tr><td style="padding:5px 16px 5px 0;color:#5b6b84;white-space:nowrap;">Email</td><td><a href="mailto:${esc(email)}" style="color:#e25a08;text-decoration:none;font-weight:600;">${esc(email)}</a></td></tr>
-            <tr><td style="padding:5px 16px 5px 0;color:#5b6b84;white-space:nowrap;">Subject</td><td style="color:#16233b;font-weight:600;">${esc(subject) || "&mdash;"}</td></tr>
-          </table>
-          <p ${LABEL}>Message</p>
-          <p ${MSGBOX}>${esc(message)}</p>
-          <p style="font-size:13px;color:#5b6b84;margin:20px 0 0;">Just hit <strong>Reply</strong> to respond to ${esc(firstName)} directly.</p>
-        `),
+        html: renderEmail(`${fullName} — ${subject || "Consultation request"}`,
+          eyebrow("New consultation request") +
+          headline(esc(fullName) || "New request") +
+          `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:2px 0 0;">` +
+            detailRow("Email", `<a href="mailto:${esc(email)}" style="color:${ORANGE};text-decoration:none;font-weight:600;">${esc(email)}</a>`) +
+            detailRow("Subject", esc(subject) || "&mdash;", true) +
+          `</table>` +
+          `<div ${SECTION_LABEL}>Message</div>` +
+          quote(message) +
+          button(`mailto:${esc(email)}?subject=${encodeURIComponent("Re: " + (subject || "Your consultation request"))}`, `Reply to ${esc(firstName)} &rarr;`) +
+          `<p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:#8a97a8;">Or just hit reply &mdash; this message is set to respond to ${esc(firstName)} directly.</p>`
+        ),
       });
 
       // 2) Branded auto-reply to the submitter, FROM info@difconsult.com
@@ -195,20 +223,17 @@ export default {
         to: [email],
         reply_to: TO_INBOX,
         subject: "Thanks for reaching out to DIF Consult",
-        html: emailShell(`
-          <h1 style="margin:0 0 16px;font-size:22px;color:#0e1c33;font-weight:800;">Thank you, ${esc(firstName)}.</h1>
-          <p style="margin:0 0 16px;">We&rsquo;ve received your consultation request, and a member of the DIF Consult team will get back to you within <strong style="color:#0e1c33;">1&ndash;3 working days</strong>.</p>
-          <p ${LABEL}>For your records</p>
-          <p style="margin:0 0 10px;"><strong style="color:#0e1c33;">Subject:</strong> ${esc(subject) || "&mdash;"}</p>
-          <p ${MSGBOX}>${esc(message)}</p>
-          <p style="margin:24px 0 0;">If anything is urgent, just reply to this email &mdash; it reaches us directly.</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0 4px;"><tr>
-            <td style="background:#f2670c;border-radius:12px;">
-              <a href="https://difconsult.com" style="display:inline-block;padding:12px 26px;color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;">Explore our services &rarr;</a>
-            </td>
-          </tr></table>
-          <p style="margin:22px 0 0;color:#16233b;">Warm regards,<br><strong style="color:#0e1c33;">The DIF Consult Team</strong></p>
-        `),
+        html: renderEmail("We've received your request — we'll be in touch within 1–3 working days.",
+          eyebrow("Request received") +
+          headline(`Thank you, ${esc(firstName)}.`) +
+          para(`We&rsquo;ve received your consultation request, and a member of our team will personally review it. You can expect to hear from us within <strong style="color:${NAVY};">1&ndash;3 working days</strong>.`) +
+          `<div ${SECTION_LABEL}>Your request</div>` +
+          `<p style="margin:0 0 10px;font-size:15px;color:${NAVY};font-weight:600;">${esc(subject) || "&mdash;"}</p>` +
+          quote(message) +
+          para(`<span style="display:inline-block;margin-top:22px;">Need to add something? Just reply to this email &mdash; it reaches us directly.</span>`) +
+          button("https://difconsult.com", "Explore our services &rarr;") +
+          `<p style="margin:24px 0 0;font-size:16px;line-height:1.65;color:#3a4757;">Warm regards,<br><strong style="color:${NAVY};">The DIF Consult Team</strong></p>`
+        ),
       });
 
       return new Response(JSON.stringify({ success: true }), { status: 200, headers });
