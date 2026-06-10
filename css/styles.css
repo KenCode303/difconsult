@@ -806,18 +806,28 @@ img { max-width: 100%; display: block; }
     padding: 10rem 0 4.5rem;
 }
 
+/* Icon-only back button: circular chip so the bare arrow reads as a control */
 .page-crumb {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.55);
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
     margin-bottom: 1.6rem;
-    transition: color 0.25s;
+    transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.25s var(--ease);
 }
-.page-crumb:hover { color: var(--orange-400); }
+.page-crumb:hover {
+    color: #fff;
+    border-color: var(--orange-400);
+    background: rgba(242, 103, 12, 0.18);
+    transform: translateX(-3px);
+}
 
 .page-hero .eyebrow { color: var(--orange-400); }
 
