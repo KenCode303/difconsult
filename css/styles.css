@@ -140,18 +140,27 @@ img { max-width: 100%; display: block; }
     text-decoration: none;
 }
 
-.brand-logo { height: 40px; width: 40px; }
+.brand-logo {
+    height: 54px;
+    width: 54px;
+    animation: logoSpin 14s linear infinite;
+    filter: drop-shadow(0 3px 8px rgba(242, 103, 12, 0.25));
+}
+
+@keyframes logoSpin {
+    to { transform: rotate(360deg); }
+}
 
 /* Animated colour-shifting brand name (PKI-style gradient sweep) */
 .brand-name {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.2rem;
-    letter-spacing: 0.04em;
+    font-size: 1.45rem;
+    letter-spacing: 0.05em;
     background: linear-gradient(90deg,
-        var(--navy-800) 0%, var(--navy-700) 22%,
-        var(--orange-500) 45%, var(--orange-400) 55%,
-        var(--navy-700) 78%, var(--navy-800) 100%);
+        var(--navy-950) 0%, var(--navy-900) 30%,
+        var(--orange-600) 50%,
+        var(--navy-900) 70%, var(--navy-950) 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -163,9 +172,9 @@ img { max-width: 100%; display: block; }
 
 .brand-name.light {
     background: linear-gradient(90deg,
-        #ffffff 0%, #dbe4f0 22%,
-        var(--orange-400) 45%, var(--orange-500) 55%,
-        #dbe4f0 78%, #ffffff 100%);
+        #ffffff 0%, #ffffff 30%,
+        var(--orange-400) 50%,
+        #ffffff 70%, #ffffff 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
