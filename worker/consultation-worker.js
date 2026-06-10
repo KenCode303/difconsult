@@ -198,11 +198,27 @@ export default {
 
     try {
       // 1) Notify DIF Consult (reply-to = the lead, so you reply to them)
+      // A plain-text part accompanies the HTML: better spam scoring, and some
+      // webmail reply editors fail to quote HTML-only messages.
       await sendViaResend(env.RESEND_API_KEY, {
         from: FROM,
         to: [TO_INBOX],
         reply_to: email,
         subject: `New consultation request: ${subject || "(no subject)"}`,
+        text: [
+          "New consultation request",
+          "",
+          `Name: ${fullName}`,
+          `Email: ${email}`,
+          `Subject: ${subject || "—"}`,
+          "",
+          "Message:",
+          message,
+          "",
+          `Just hit reply — this message is set to respond to ${firstName} directly.`,
+          "",
+          "DIF Consult — difconsult.com",
+        ].join("\n"),
         html: renderEmail(`${fullName} — ${subject || "Consultation request"}`,
           eyebrow("New consultation request") +
           headline(esc(fullName) || "New request") +
@@ -223,6 +239,21 @@ export default {
         to: [email],
         reply_to: TO_INBOX,
         subject: "Thanks for reaching out to DIF Consult",
+        text: [
+          `Thank you, ${firstName}.`,
+          "",
+          "We've received your consultation request, and a member of our team will personally review it. You can expect to hear from us within 1–3 working days.",
+          "",
+          `Your request: ${subject || "—"}`,
+          "",
+          message,
+          "",
+          "Need to add something? Just reply to this email — it reaches us directly.",
+          "",
+          "Warm regards,",
+          "The DIF Consult Team",
+          "difconsult.com · info@difconsult.com",
+        ].join("\n"),
         html: renderEmail("We've received your request — we'll be in touch within 1–3 working days.",
           eyebrow("Request received") +
           headline(`Thank you, ${esc(firstName)}.`) +
