@@ -710,10 +710,27 @@ img { max-width: 100%; display: block; }
     border-radius: var(--radius);
     padding: 1.7rem 1.6rem;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
 }
 
-.highlight-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.highlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange-500), var(--orange-400));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+}
+
+.highlight-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(242, 103, 12, 0.35);
+}
+.highlight-card:hover::before { transform: scaleX(1); }
 
 .highlight-icon {
     width: 58px; height: 58px;
@@ -726,6 +743,14 @@ img { max-width: 100%; display: block; }
     box-shadow: var(--shadow-sm);
     color: var(--orange-500);
     font-size: 1.35rem;
+    transition: transform 0.35s var(--ease), background 0.35s, color 0.35s, border-color 0.35s;
+}
+
+.highlight-card:hover .highlight-icon {
+    background: linear-gradient(140deg, var(--orange-500), var(--orange-600));
+    border-color: var(--orange-600);
+    color: #fff;
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .highlight-card h3 {
@@ -824,29 +849,6 @@ img { max-width: 100%; display: block; }
         linear-gradient(150deg, var(--navy-950), var(--navy-800));
     color: #fff;
     padding: 10rem 0 4.5rem;
-}
-
-/* Icon-only back button: circular chip so the bare arrow reads as a control */
-.page-crumb {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.06);
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.75);
-    text-decoration: none;
-    margin-bottom: 1.6rem;
-    transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.25s var(--ease);
-}
-.page-crumb:hover {
-    color: #fff;
-    border-color: var(--orange-400);
-    background: rgba(242, 103, 12, 0.18);
-    transform: translateX(-3px);
 }
 
 .page-hero .eyebrow { color: var(--orange-400); }

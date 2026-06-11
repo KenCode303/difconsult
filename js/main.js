@@ -66,15 +66,27 @@ sections.forEach((s) => sectionObserver.observe(s));
 // ?noanim disables entrance animations (also a fallback for testing tools)
 const noAnim = new URLSearchParams(location.search).has('noanim');
 
+// Once the entrance finishes, drop the reveal classes: .reveal.visible keeps
+// `transform` claimed and would override card :hover lift effects otherwise.
+function finishReveal(el) {
+    const done = (e) => {
+        if (e.target !== el) return;
+        el.classList.remove('reveal', 'visible');
+        el.removeEventListener('transitionend', done);
+    };
+    el.addEventListener('transitionend', done);
+}
+
 if (noAnim) {
     document.documentElement.style.scrollBehavior = 'auto';
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.remove('reveal'));
 } else {
     const revealObserver = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    finishReveal(entry.target);
                     revealObserver.unobserve(entry.target);
                 }
             });
@@ -133,7 +145,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 if (heroSection && heroVisual && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     heroSection.addEventListener('mousemove', (e) => {
-        if (!heroVisual.classList.contains('visible')) return;
+        if (heroVisual.classList.contains('reveal') && !heroVisual.classList.contains('visible')) return;
         const rect = heroSection.getBoundingClientRect();
         const dx = (e.clientX - rect.left) / rect.width - 0.5;
         const dy = (e.clientY - rect.top) / rect.height - 0.5;
