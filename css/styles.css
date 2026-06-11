@@ -698,6 +698,7 @@ img { max-width: 100%; display: block; }
 }
 
 .highlight-card {
+    position: relative;
     display: flex;
     gap: 1.2rem;
     align-items: flex-start;
@@ -1034,6 +1035,14 @@ img { max-width: 100%; display: block; }
 }
 .service-link i { transition: transform 0.25s var(--ease); }
 .service-link:hover i { transform: translateX(5px); }
+
+/* Stretch the card's link/button over the whole card so anywhere is clickable */
+.service-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
 
 /* ==========================================================================
    Why Us
