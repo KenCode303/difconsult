@@ -767,9 +767,17 @@ img { max-width: 100%; display: block; }
     display: flex;
     width: max-content;
     animation: marqueeScroll 32s linear infinite;
+    /* Own compositor layer: keeps iOS Safari repainting the masked,
+       animated track instead of freezing a stale raster */
+    will-change: transform;
+    transform: translateZ(0);
 }
 
-.marquee:hover .marquee-track { animation-play-state: paused; }
+/* Hover-capable devices only: on touch screens :hover sticks after a tap,
+   which froze the marquee on mobile */
+@media (hover: hover) {
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+}
 
 /* Two identical groups; the track slides exactly one group width for a
    seamless loop */
@@ -788,10 +796,12 @@ img { max-width: 100%; display: block; }
     transition: filter 0.3s, opacity 0.3s, transform 0.3s var(--ease);
 }
 
-.marquee-group img:hover {
-    filter: grayscale(0) saturate(1.2) brightness(1.1);
-    opacity: 1;
-    transform: scale(1.1);
+@media (hover: hover) {
+    .marquee-group img:hover {
+        filter: grayscale(0) saturate(1.2) brightness(1.1);
+        opacity: 1;
+        transform: scale(1.1);
+    }
 }
 
 .marquee-group .marquee-mark { height: 44px; }
