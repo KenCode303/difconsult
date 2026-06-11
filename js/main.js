@@ -145,6 +145,23 @@ if (heroSection && heroVisual && !prefersReducedMotion && window.matchMedia('(po
 }
 
 /* --------------------------------------------------------------------------
+   Whole-card click: clicking anywhere on a card triggers its link/button.
+   The CSS stretched-link overlay covers anchor cards, but browsers make
+   <button> its own containing block, so button cards need this fallback.
+   -------------------------------------------------------------------------- */
+
+document.querySelectorAll('.service-card, .highlight-card').forEach((card) => {
+    const link = card.querySelector('.service-link');
+    if (!link) return;
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('.service-link')) return; // native click already handles it
+        if (window.getSelection().toString()) return; // don't hijack text selection
+        link.click();
+    });
+});
+
+/* --------------------------------------------------------------------------
    Consultation modal
    -------------------------------------------------------------------------- */
 
