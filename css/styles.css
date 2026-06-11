@@ -1589,6 +1589,9 @@ img { max-width: 100%; display: block; }
     .modal-body { padding: 1.4rem; }
 
     .float-card { display: none; }
+    /* The track is ~half as wide on mobile; a fixed 32s would halve the
+       apparent speed, so shorten the loop to keep the pace consistent */
+    .marquee-track { animation-duration: 18s; }
     .marquee-group img { height: 42px; }
     .marquee-group .marquee-mark { height: 36px; }
     /* Soft right-edge accent: faint, partially off-canvas, fading at both
