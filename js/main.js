@@ -3,7 +3,7 @@
    ========================================================================== */
 
 // Consultation form backend — Cloudflare Worker that emails via Resend from
-// info@difconsult.com. After deploying the Worker, paste its URL here.
+// the info@ mailbox. After deploying the Worker, paste its URL here.
 // See CONSULTATION-FORM-SETUP.md.
 const CONSULTATION_ENDPOINT = 'https://throbbing-pine-de70.tight-bush-2238.workers.dev';
 
@@ -260,12 +260,48 @@ consultationForm.addEventListener('submit', async (e) => {
         }, 3000);
     } catch (error) {
         console.error('Error submitting consultation form:', error);
-        setStatus('error', '❌ Something went wrong. Please try again or email info@difconsult.com.');
+        setStatus('error', `❌ Something went wrong. Please try again or email ${CONTACT_EMAIL}.`);
         consultSubmitBtn.disabled = false;
         consultSubmitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Request';
         if (window.turnstile) window.turnstile.reset();
     }
 });
+
+/* --------------------------------------------------------------------------
+   Email — assembled at runtime so the address never appears as raw text in
+   the page source (or in this file's source). Harvesting bots scrape static
+   HTML/JS and don't run this; Googlebot does, so SEO/structured data keep the
+   address while scrapers see nothing. Built from parts so a regex sweep of
+   main.js won't match a contiguous address either.
+   -------------------------------------------------------------------------- */
+
+const CONTACT_EMAIL = ['info', 'difconsult.com'].join('@');
+
+// 1) Visible contact links: <a class="email-link" data-user data-domain>
+document.querySelectorAll('a.email-link').forEach((a) => {
+    const user = a.getAttribute('data-user');
+    const domain = a.getAttribute('data-domain');
+    if (!user || !domain) return;
+    const address = `${user}@${domain}`;
+    a.setAttribute('href', `mailto:${address}`);
+    const text = a.querySelector('.email-text');
+    if (text) text.textContent = address;
+    else a.appendChild(document.createTextNode(address));
+});
+
+// 2) Structured data: inject the email back into the JSON-LD so Googlebot
+//    (which renders JS) still gets it, without exposing it in static source.
+const ld = document.getElementById('ld-org');
+if (ld) {
+    try {
+        const data = JSON.parse(ld.textContent);
+        data.email = CONTACT_EMAIL;
+        if (Array.isArray(data.contactPoint) && data.contactPoint[0]) {
+            data.contactPoint[0].email = CONTACT_EMAIL;
+        }
+        ld.textContent = JSON.stringify(data);
+    } catch (e) { /* leave structured data untouched on parse failure */ }
+}
 
 /* --------------------------------------------------------------------------
    Footer year

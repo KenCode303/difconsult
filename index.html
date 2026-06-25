@@ -37,8 +37,10 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <link rel="stylesheet" href="css/styles.css?v=20260611c">
-    <!-- Structured data for search engines -->
-    <script type="application/ld+json">
+    <!-- Structured data for search engines. The email is injected at runtime
+         by js/main.js (Googlebot renders JS and reads it) so it never appears
+         in the static source for address-harvesting bots to scrape. -->
+    <script type="application/ld+json" id="ld-org">
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -49,7 +51,6 @@
       "image": "https://difconsult.com/assets/logo.png",
       "slogan": "Insights. Strategy. Impact.",
       "description": "Data-driven research, analytics, strategy and advisory services in Accra, Ghana.",
-      "email": "info@difconsult.com",
       "telephone": "+233204917812",
       "address": {
         "@type": "PostalAddress",
@@ -58,7 +59,7 @@
       },
       "areaServed": { "@type": "Country", "name": "Ghana" },
       "contactPoint": [
-        { "@type": "ContactPoint", "telephone": "+233204917812", "contactType": "customer service", "email": "info@difconsult.com" },
+        { "@type": "ContactPoint", "telephone": "+233204917812", "contactType": "customer service" },
         { "@type": "ContactPoint", "telephone": "+233557075584", "contactType": "customer service" }
       ]
     }
@@ -419,7 +420,7 @@
                     </li>
                     <li>
                         <span class="contact-ico"><i class="fas fa-envelope"></i></span>
-                        <a href="mailto:info@difconsult.com">info@difconsult.com</a>
+                        <a class="email-link" href="#" data-user="info" data-domain="difconsult.com"><span class="email-text"></span></a>
                     </li>
                     <li>
                         <span class="contact-ico"><i class="fas fa-location-dot"></i></span>
@@ -485,7 +486,7 @@
             <div class="footer-col">
                 <h4>Contact</h4>
                 <a href="tel:+233204917812"><i class="fas fa-phone"></i> +233 20 491 7812</a>
-                <a href="mailto:info@difconsult.com"><i class="fas fa-envelope"></i> info@difconsult.com</a>
+                <a class="email-link" href="#" data-user="info" data-domain="difconsult.com"><i class="fas fa-envelope"></i> <span class="email-text"></span></a>
                 <span><i class="fas fa-location-dot"></i> Accra, Ghana</span>
             </div>
         </div>
@@ -543,7 +544,7 @@
 
                     <!-- Cloudflare Turnstile: invisible bot check. Replace data-sitekey
                          with your widget's Site Key (see CONSULTATION-FORM-SETUP.md). -->
-                    <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAADq5Y16m4VkTv7xt"
                          data-theme="light" style="margin-bottom:14px;"></div>
 
                     <button type="submit" class="btn btn-primary btn-lg btn-block" id="consultSubmitBtn">
@@ -556,6 +557,6 @@
         </div>
     </div>
 
-    <script src="js/main.js?v=20260611b"></script>
+    <script src="js/main.js?v=20260625"></script>
 </body>
 </html>
