@@ -14,7 +14,7 @@ const ALLOWED_ORIGINS = ["https://difconsult.com", "https://www.difconsult.com"]
 
 // Rate limit: max submissions per IP within the window (needs the RATE_LIMIT
 // KV binding; if it's not bound, rate-limiting is simply skipped).
-const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_MAX = 3;
 const RATE_LIMIT_WINDOW_SECONDS = 600; // 10 minutes
 
 // Verify a Cloudflare Turnstile token. Returns true if the visitor passed.
